@@ -3,7 +3,7 @@
   "name": "io.github.shasanbaglou61-ship-it/verifyflow",
   "title": "VerifyFlow",
   "description": "IBAN, card, email, VAT & sanctions validation for AI agents — x402 micropayments on 8 EVM chains.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "repository": {
     "url": "https://github.com/shasanbaglou61-ship-it/verifyflow-mcp",
     "source": "github"

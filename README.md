@@ -114,17 +114,20 @@ x402 turns HTTP **402 Payment Required** into a wallet-native payment rail. The 
 ```
 Agent                              VerifyFlow MCP                    EVM Chain (RPC)
   │  tools/call (no payment)  ───▶  │                                 │
-  │ ◀── HTTP 402 + accepts[] ─────  │  (12 routes · payTo · cap)      │
-  │  sign LOCALLY (EIP-3009 or Permit2 — key never leaves agent)     │
-  │  tools/call + X-PAYMENT    ───▶  │  fetch transaction receipt ───▶ │
-  │                                  │ ◀── receipt (Transfer → wallet) │
-  │ ◀── 200 + result + ledger ─────  │  verify decimals · credit agent │
+  │ ◀── HTTP 402 + accepts[] ─────  │  (24 accepts · payTo · cap)     │
+  │  choose: sign EIP-3009 auth     │                                 │
+  │          OR send ERC-20 transfer│                                 │
+  │  POST /api/x402/verify     ───▶ │  ecrecover / receipt fetch ───▶ │
+  │  tools/call + X-PAYMENT    ───▶  │  verify Transfer → payTo        │
+  │ ◀── 200 + result + ledger ─────  │  one-time nonce/txHash · credit │
 ```
 
-- **EIP-3009 routes** (USDC): `transferWithAuthorization` — gasless for the payer, signature-only.
-- **Permit2 routes** (USDT): Uniswap Permit2 allowance transfers with a signed permit.
+- **Dual methods per pin (24 accepts):** every pinned route accepts **`eip3009`** (EIP-712 `TransferWithAuthorization` — verified with pure-TS `ecrecover`, no dependencies) **and** **`direct-transfer`** (plain ERC-20 transfer to `payTo`, settlement via on-chain receipt).
+- **Self-hosted facilitator — no third party, no KYC.** No CDP/x402.rs/Thirdweb (sanctions, gas, KYC constraints); the server verifies everything itself.
+- **Honest domain labeling:** USDC accepts use the token's *official* EIP-712 domain (`USD Coin/2`) — the authorization is even usable on-chain. USDT has no on-chain EIP-3009, so its `eip3009` accept uses a VerifyFlow domain and the authorization is verified by this facilitator only (`onChainCompatible:false`) — settlement is still the verified transfer receipt.
+- **Replay protection:** one-time nonces (EIP-3009) and one-time txHashes (direct transfer) — reuse is rejected with `nonce_already_used` / `tx_already_settled`.
 - **Free discovery:** `initialize`, `tools/list`, `prompts/list`, `prompts/get` never require payment.
-- Machine-readable discovery of the whole rail: `GET /.well-known/x402`.
+- Machine-readable discovery of the whole rail: `GET /.well-known/x402` (24 accepts, decimals, cap, payTo).
 
 ## Security
 
@@ -133,7 +136,8 @@ Agent                              VerifyFlow MCP                    EVM Chain (
 - **Unknown tokens are never auto-credited.** Any non-pinned ERC-20 that lands in the receiving wallet is recorded honestly as *received-unvalued* and requires explicit admin valuation — this is the meme-coin guard.
 - **Explicit decimals everywhere.** Amounts are converted with the pinned `decimals` of each token (18 for BNB USDT), never a blanket ÷1e6.
 - **Auth separation.** Human API keys on the agent surface are rejected (`wrong_surface_auth`); agents authenticate with wallet signatures.
-- **Honest facilitator labeling.** Phase-1 settlement verification is structural; receipts are labeled `mode:"mock"` until a production facilitator is attached (`MCP_X402_FACILITATOR_URL`, zero code change).
+- **Self-hosted facilitator, honestly labeled.** Verification runs on our own server: EIP-3009 signatures are recovered with a pure-TS `ecrecover` (validated against independent python-eth vectors), transfers are confirmed against real on-chain receipts; responses are labeled `mode:"self-hosted"`. No KYC, no third-party facilitator, no private keys — a `mode:"mock"` structural path exists only behind an explicit `MCP_X402_MOCK=1` dev flag.
+- **Replay-proof settlement.** Every accepted payment evidence (signature nonce or txHash) is recorded once; reusing it fails closed (`nonce_already_used` / `tx_already_settled`), and a failed replay-store write also fails closed rather than settling unprotected.
 
 ## License
 
