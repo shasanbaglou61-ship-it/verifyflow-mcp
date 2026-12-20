@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.shasanbaglou61-ship-it/verifyflow",
+  "title": "VerifyFlow",
+  "description": "API-first validation of financial identifiers — IBAN with an 86-country bank registry, cards/BIN, email deliverability (MX/SPF/DMARC), VAT/tax IDs, sanctions screening and two complete-workflow bundle tools — with honest data provenance (official / unofficial / null) and x402 micropayment auth on the MCP surface.",
+  "version": "0.82.0",
+  "repository": {
+    "url": "https://github.com/shasanbaglou61-ship-it/verifyflow-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://verifyflow.iransazeherp.ir/api/mcp"
+    }
+  ],
+  "metadata": {
+    "tags": [
+      "iban-validator",
+      "card-validator",
+      "email-verifier",
+      "vat-validation",
+      "sanctions-screening",
+      "fintech"
+    ],
+    "pricing": "x402 per-call micropayments; free handshake, tools/list, prompts/list, prompts/get"
+  }
+}
