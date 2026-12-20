@@ -1,0 +1,13 @@
+# Smithery configuration file: https://smithery.ai/docs/config
+# VerifyFlow is a hosted (remote) MCP server. Smithery runs this stdio command
+# which bridges a local stdio session to the remote streamable-http endpoint
+# via the standard mcp-remote utility. No credentials are embedded here;
+# payments are x402-signed by the calling agent's own wallet.
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties: {}
+  commandFunction:
+    |-
+    (config) => ({ command: 'npx', args: ['-y', 'mcp-remote@latest', 'https://verifyflow.iransazeherp.ir/api/mcp'] })
