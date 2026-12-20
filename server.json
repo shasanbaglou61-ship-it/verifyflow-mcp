@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.shasanbaglou61-ship-it/verifyflow",
   "title": "VerifyFlow",
-  "description": "Financial identifier validation for AI agents — IBAN, card, email, VAT, sanctions — via x402 MCP.",
-  "version": "1.0.0",
+  "description": "Financial identifier validation for AI agents — IBAN, card, email, VAT, sanctions — paid per call via x402 micropayments on 8 EVM chains (USDC/USDT).",
+  "version": "1.1.0",
   "repository": {
     "url": "https://github.com/shasanbaglou61-ship-it/verifyflow-mcp",
     "source": "github"
