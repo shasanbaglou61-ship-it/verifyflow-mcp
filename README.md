@@ -10,14 +10,14 @@
 [![License: MIT](https://img.shields.io/github/license/shasanbaglou61-ship-it/verifyflow-mcp)](LICENSE)
 
 > **Live endpoint:** `POST https://verifyflow.iransazeherp.ir/api/mcp` — MCP `2025-06-18` over streamable HTTP.
-> **Machine discovery:** `GET https://verifyflow.iransazeherp.ir/.well-known/x402` → 8 networks · 12 accepted stablecoin routes · `payTo` · per-chain cap.
+> **Machine discovery:** `GET https://verifyflow.iransazeherp.ir/.well-known/x402` → 8 networks · 24 accepted stablecoin routes (12 pins × 2 methods) · `payTo` · per-chain cap.
 
 ---
 
 ## What it does
 
 - **Verifies payments on-chain.** Every x402 payment is matched against a *real* RPC receipt (ERC-20 `Transfer` log → our receiving wallet), summed per token with explicit decimals — USDT on BNB Chain is 18 decimals, every other pinned token is 6. No arithmetic shortcuts, no guessing.
-- **Charges for tools.** Each of the 10 paid tools carries a per-call price (from $0.003). Call `tools/call` without payment and the server answers HTTP **402** with a challenge listing all 12 accepted stablecoin routes across 8 chains — the agent signs locally and retries with `X-PAYMENT`.
+- **Charges for tools.** Each of the 46 paid tools carries a per-call price (from $0.001). Call `tools/call` without payment and the server answers HTTP **402** with a challenge listing all 24 accepted stablecoin routes across 8 chains — the agent signs locally and retries with `X-PAYMENT`.
 - **Returns honest results.** Every paid response carries `data_source` (`official | unofficial | none`), `confidence` (`deterministic | official | unofficial | unknown`), `assumptions[]` and `disclaimer`. Missing data is `null` — never a guess. Unofficial enrichments always say why (`source_note`).
 
 ## Why it matters
@@ -63,7 +63,11 @@ curl -X POST https://verifyflow.iransazeherp.ir/api/mcp \
 
 **Human docs:** <https://verifyflow.iransazeherp.ir/docs> · **Agent machine card:** <https://verifyflow.iransazeherp.ir/llms.txt>
 
-## Tools (10 — served live by `tools/list`)
+## Tools (46 — served live by `tools/list`)
+
+Prices are per call, quoted in USD, payable in USDC/USDT via x402 across 8 EVM chains (24 accepted routes below). Every response carries the honest provenance envelope (`data_source`, `source_note`, `assumptions`, `disclaimer`). Manifest descriptions follow the three-part contract: what it does / when to call / when NOT to call.
+
+### Core verification (13)
 
 | Tool | Tier | Price / call | What it does |
 |---|---|---|---|
@@ -71,12 +75,78 @@ curl -X POST https://verifyflow.iransazeherp.ir/api/mcp \
 | `validate_card_bin_registry` | premium | $0.008 | Luhn, network detection (Visa/Mastercard/Shetab/…), issuing-bank BIN lookup |
 | `verify_email_mx_spf_dmarc` | premium | $0.008 | Real DNS MX + SPF/DMARC + disposable-provider detection |
 | `verify_vat_number` | premium | $0.005 | Official format + check-digit per country |
-| `search_institutions` | premium | $0.005 | Bank search across the internal registry |
+| `search_institutions` | premium | $0.005 | Bank search across the internal registry — offline, zero PII sent |
 | `generate_iban_from_bban` | premium | $0.005 | IBAN generation with mod-97 check digit — deterministic, zero external calls |
 | `lookup_bank_metadata` | premium | $0.003 | Official bank name + BIC + source classification |
-| `screen_sanctions_modular` | premium | $0.004 | Modular sanctions screening (honest `available:false` when the list isn't configured) |
+| `screen_sanctions_modular` | premium | $0.004 | Modular sanctions screening (exact match; honest `available:false` when the list isn't configured) |
+| `validate_pain001` | premium | $0.05 | Whole-file ISO 20022 pain.001 pre-validation in one call (every transaction IBAN checksum + count/CtrlSum checks) |
+| `validate_pacs008` | premium | $0.05 | Whole-file ISO 20022 pacs.008 pre-validation (UETR/amount/currency/side IBANs/BICFI/date + count & settlement-sum checks) |
+| `iso20022_error_catalog` | premium | $0.002 | Multilingual ISO 20022 error-code catalog (12 languages) for localizing rejection messages |
 | `validate_onboarding_pack` | **bundled** | $0.04 | Full onboarding workflow: IBAN + card + email + VAT in one call, with `requested`/`missing` honesty |
 | `prepare_payment_pack` | **bundled** | $0.03 | Full payment-prep workflow: IBAN + bank metadata + sanctions screening → `paymentReady` verdict |
+
+### Financial & market data (5)
+
+| Tool | Tier | Price / call | What it does |
+|---|---|---|---|
+| `get_crypto_price` | premium | $0.01 | Spot crypto price + 24h change (CoinGecko public API; honest null on outage) |
+| `get_forex_rate` | premium | $0.01 | ECB reference FX rate for an ISO 4217 pair (current or historical) |
+| `get_stock_quote` | premium | $0.02 | Live stock quote via Alpha Vantage (env key; free tier 25 req/day) |
+| `get_sec_filing` | premium | $0.05 | SEC EDGAR filing search with official metadata; optional AI summary (AvalAI, declared `ai_provider`) |
+| `calc_financial_metric` | premium | $0.005 | Local ratio math (P/E, EPS, EBITDA, ROE…) on your own financial JSON |
+
+### Security intelligence (5)
+
+| Tool | Tier | Price / call | What it does |
+|---|---|---|---|
+| `analyze_jwt` | premium | $0.005 | Local JWT analysis: header/payload/times + signature check only with a provided key (no network) |
+| `check_domain_security` | premium | $0.01 | SPF/DMARC/DKIM/MX/CAA posture from live DNS |
+| `check_ip_reputation` | premium | $0.02 | AbuseIPDB IP verdict (score 0–100 + report counts) via env key, honest fallback |
+| `check_email_breach` | premium | $0.05 | Known breaches for an email from official HaveIBeenPwned (env key) |
+| `scan_url_risk` | premium | $0.03 | Google Safe Browsing (+ optional PhishTank) malware/phishing scan |
+
+### Compute & utilities (100% local — zero external APIs) (10)
+
+| Tool | Tier | Price / call | What it does |
+|---|---|---|---|
+| `calculate_mortgage` | premium | $0.002 | Monthly mortgage/loan payment + total interest |
+| `calculate_loan_amortization` | premium | $0.003 | Full period-by-period amortization schedule (up to 1200 months) |
+| `calculate_option_price` | premium | $0.005 | European option pricing — Black-Scholes with full Greeks (honest "European model" disclaimer) |
+| `calculate_tax_vat` | premium | $0.002 | VAT math from the multi-country official rate catalog or an explicit rate |
+| `convert_currency` | premium | $0.002 | Currency conversion at current or historical ECB rates |
+| `generate_uuid` | premium | $0.001 | UUID v4 / time-ordered UUID v7 / ULID generation |
+| `hash_text` | premium | $0.001 | Deterministic hashing: SHA-256/512, MD5, SHA-3, BLAKE2, HMAC-SHA256 |
+| `parse_cron_expression` | premium | $0.002 | Cron → human-readable description + next 10 UTC run times |
+| `convert_timezone` | premium | $0.002 | Time conversion between two IANA zones with exact DST handling |
+| `generate_regex` | premium | $0.005 | Natural-language → regex with test examples (AI via AvalAI, declared `ai_provider`) |
+
+### Compliance & regulation (ISO 20022 core is listed above) (4)
+
+| Tool | Tier | Price / call | What it does |
+|---|---|---|---|
+| `screen_sanctions_pep` | premium | $0.05 | Fuzzy name matching + PEP screening over admin-local lists with similarity scores |
+| `validate_vat_eu` | premium | $0.05 | EU VAT validation with live official VIES verification + inquiry history |
+| `check_gdpr_compliance` | premium | $0.3 | GDPR analysis via AvalAI on a recorded 8-principle checklist (AI-labelled, not legal advice) |
+| `assess_contract_clauses` | premium | $0.5 | High-risk contract clause detection (damages, termination, IP, exclusivity) via AvalAI (AI-labelled) |
+
+### Structured data extraction (public pages only) (4)
+
+| Tool | Tier | Price / call | What it does |
+|---|---|---|---|
+| `extract_product_data` | premium | $0.1 | Product name/price/brand from static HTML (JSON-LD/OpenGraph) — honest null on JS-heavy SPA pages |
+| `extract_structured_data` | premium | $0.05 | All schema.org data (JSON-LD + microdata) from a URL |
+| `extract_contact_info` | premium | $0.08 | Public page contact info: emails/phones/addresses (privacy-respecting, no private-source scraping) |
+| `extract_pricing_table` | premium | $0.15 | Plans/pricing table extraction from a public pricing page |
+
+### Action tools (5)
+
+| Tool | Tier | Price / call | What it does |
+|---|---|---|---|
+| `send_email` | premium | $0.02 | Transactional email with an honest delivery receipt — not bulk marketing |
+| `create_invoice` | premium | $0.05 | Minimal PDF invoice + persistent record + optional email (machine receipt, not a statutory tax invoice) |
+| `post_webhook` | premium | $0.02 | HMAC-SHA256-signed POST to your URL with retry + attempt log and SSRF guard |
+| `schedule_reminder` | premium | $0.01 | Persistent one-shot, cron-backed reminder delivered by email or webhook |
+| `trigger_workflow` | premium | $0.05 | Chain up to 10 existing tools in one call with `$N.path` result interpolation |
 
 ### Free prompts (no payment)
 
@@ -86,24 +156,24 @@ curl -X POST https://verifyflow.iransazeherp.ir/api/mcp \
 | `prep_wire_transfer` | Payment preparation with sanctions-compliance stop on hits |
 | `interpret_data_source` | Teaches agents the honest `official / unofficial / none` data contract |
 
-## Supported Chains (12 accepted routes / 8 networks)
+## Supported Chains (12 pinned assets · 24 accepted routes / 8 networks)
 
-All USDC pins are **native Circle USDC** (never bridged USDC.e), cross-checked against [Circle's official address table](https://developers.circle.com/stablecoins/usdc-contract-addresses); every USDT pin was verified on-chain (`symbol()` / `decimals()` / `name()` on official RPCs). Prices are quoted in 6-decimal micro-units; **per-call cap: 1,000 USD** (`maxAmountCapMicro` in every accept).
+All USDC pins are **native Circle USDC** (never bridged USDC.e), cross-checked against [Circle's official address table](https://developers.circle.com/stablecoins/usdc-contract-addresses); every USDT pin was verified on-chain (`symbol()` / `decimals()` / `name()` on official RPCs). Every pin accepts **two payment methods** — `eip3009` (EIP-712 authorization, `ecrecover`-verified) and `direct-transfer` (ERC-20 `transfer` to `payTo` + on-chain txHash receipt verification) — with one-time nonce/txHash replay protection on the self-hosted facilitator (no third party, no KYC). Prices are quoted in 6-decimal micro-units; **per-call cap: 1,000 USD** (`maxAmountCapMicro` in every accept).
 
-| Network | Chain ID | Asset | Contract | Decimals | Scheme |
+| Network | Chain ID | Asset | Contract | Decimals | Methods |
 |---|---|---|---|---|---|
-| Base | 8453 | USDC (native) | `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` | 6 | EIP-3009 |
-| Celo | 42220 | USDT | `0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e` | 6 | EIP-3009 |
-| BNB Chain | 56 | USDT (Binance-Peg) | `0x55d398326f99059fF775485246999027B3197955` | **18** | Permit2 |
-| Polygon PoS | 137 | USDC (native) | `0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359` | 6 | EIP-3009 |
-| Polygon PoS | 137 | USDT (`USDT0`) | `0xc2132D05D31c914a87C6611C10748AEb04B58e8F` | 6 | Permit2 |
-| Arbitrum One | 42161 | USDC (native) | `0xaf88d065e77c8cC2239327C5EDb3A432268e5831` | 6 | EIP-3009 |
-| Arbitrum One | 42161 | USDT (`USD₮0`) | `0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9` | 6 | Permit2 |
-| Optimism | 10 | USDC (native) | `0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85` | 6 | EIP-3009 |
-| Optimism | 10 | USDT | `0x94b008aA00579c1307B0EF2c499aD98a8ce58e58` | 6 | Permit2 |
-| Avalanche C-Chain | 43114 | USDC (native) | `0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E` | 6 | EIP-3009 |
-| Avalanche C-Chain | 43114 | USDT (`USDt`) | `0x9702230A8Ea53601f5cD2dc00fDBc13d4dF4A8c7` | 6 | Permit2 |
-| World Chain | 480 | USDC (native) | `0x79A02482A880bCe3F13E09da970dC34dB4cD24D1` | 6 | EIP-3009 |
+| Base | 8453 | USDC | `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` | 6 | EIP-3009 + direct-transfer |
+| Celo | 42220 | USDT | `0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e` | 6 | EIP-3009 + direct-transfer |
+| BNB Chain | 56 | USDT | `0x55d398326f99059fF775485246999027B3197955` | **18** | EIP-3009 + direct-transfer |
+| Polygon PoS | 137 | USDC | `0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359` | 6 | EIP-3009 + direct-transfer |
+| Polygon PoS | 137 | USDT | `0xc2132D05D31c914a87C6611C10748AEb04B58e8F` | 6 | EIP-3009 + direct-transfer |
+| Arbitrum One | 42161 | USDC | `0xaf88d065e77c8cC2239327C5EDb3A432268e5831` | 6 | EIP-3009 + direct-transfer |
+| Arbitrum One | 42161 | USDT | `0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9` | 6 | EIP-3009 + direct-transfer |
+| Optimism | 10 | USDC | `0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85` | 6 | EIP-3009 + direct-transfer |
+| Optimism | 10 | USDT | `0x94b008aA00579c1307B0EF2c499aD98a8ce58e58` | 6 | EIP-3009 + direct-transfer |
+| Avalanche C-Chain | 43114 | USDC | `0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E` | 6 | EIP-3009 + direct-transfer |
+| Avalanche C-Chain | 43114 | USDT | `0x9702230A8Ea53601f5cD2dc00fDBc13d4dF4A8c7` | 6 | EIP-3009 + direct-transfer |
+| World Chain | 480 | USDC | `0x79A02482A880bCe3F13E09da970dC34dB4cD24D1` | 6 | EIP-3009 + direct-transfer |
 
 > **World Chain is USDC-only** — a payment attempt in USDT on World Chain is rejected, not guessed.
 
