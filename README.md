@@ -146,3 +146,38 @@ MIT — see [LICENSE](LICENSE).
 ---
 
 **VerifyFlow MCP** in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=shasanbaglou) · [Main site](https://verifyflow.iransazeherp.ir) · [API docs](https://verifyflow.iransazeherp.ir/docs) · [Agent card](https://verifyflow.iransazeherp.ir/llms.txt)
+
+## Local stdio server (Docker / Glama)
+The repository ships a self-contained stdio MCP server (`src/index.mjs`) that mirrors the VerifyFlow REST API — same engines, same honest provenance envelopes (`data_source`, `confidence`, `assumptions[]`, `disclaimer`; null means not known, never a guess). This is what automated safety/quality checks (Glama) and any local MCP client run:
+
+| Tool | REST surface | Auth |
+| --- | --- | --- |
+| validate_iban | `GET /api/v1/iban` | free — anonymous capacity |
+| validate_card | `GET /api/v1/card` | free — anonymous capacity |
+| validate_email | `GET /api/v1/email` | free — anonymous capacity |
+| validate_vat | `GET /api/v1/vat` | free — anonymous capacity |
+| search_institutions | `GET /api/v1/institutions` | free — anonymous capacity |
+| validate_pain001 | `POST /api/v1/iso20022/pain001/validate` | API key required |
+| validate_pacs008 | `POST /api/v1/iso20022/pacs008/validate` | API key required |
+| iso20022_error_catalog | `GET /api/v1/iso20022/catalog` | free |
+
+Docker (as used by automated checks):
+```bash
+docker build -t verifyflow-mcp .
+docker run -i --rm -e VERIFYFLOW_API_KEY=your-key verifyflow-mcp
+```
+
+Claude Desktop / any stdio client:
+```json
+{
+  "mcpServers": {
+    "verifyflow-local": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "-e", "VERIFYFLOW_API_KEY=your-key", "verifyflow-mcp"]
+    }
+  }
+}
+```
+
+- `VERIFYFLOW_API_KEY` is optional — without it the five free validators run in anonymous capacity and the ISO 20022 validators answer the API's honest `401 api-key-required`.
+- The hosted x402 surface (remote streamable-HTTP, 13 tools incl. bundled packs) stays the agent-native path with per-call micropayments; this stdio mirror is the local/self-host path. Both carry the same provenance law.
