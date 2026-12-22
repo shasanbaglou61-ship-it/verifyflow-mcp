@@ -17,7 +17,7 @@
 ## What it does
 
 - **Verifies payments on-chain.** Every x402 payment is matched against a *real* RPC receipt (ERC-20 `Transfer` log → our receiving wallet), summed per token with explicit decimals — USDT on BNB Chain is 18 decimals, every other pinned token is 6. No arithmetic shortcuts, no guessing.
-- **Charges for tools.** Each of the 46 paid tools carries a per-call price (from $0.001). Call `tools/call` without payment and the server answers HTTP **402** with a challenge listing all 24 accepted stablecoin routes across 8 chains — the agent signs locally and retries with `X-PAYMENT`.
+- **Charges for tools.** Each of the 56 paid tools carries a per-call price (from $0.001). Call `tools/call` without payment and the server answers HTTP **402** with a challenge listing all 24 accepted stablecoin routes across 8 chains — the agent signs locally and retries with `X-PAYMENT`.
 - **Returns honest results.** Every paid response carries `data_source` (`official | unofficial | none`), `confidence` (`deterministic | official | unofficial | unknown`), `assumptions[]` and `disclaimer`. Missing data is `null` — never a guess. Unofficial enrichments always say why (`source_note`).
 
 ## Why it matters
@@ -258,7 +258,7 @@ Claude Desktop / any stdio client:
 |---|---|---|
 | financial | 8 | verify_iban_with_registry, get_stock_quote, get_crypto_price |
 | security | 6 | check_ip_reputation, analyze_jwt, check_email_breach |
-| computation | 11 | calculate_mortgage, hash_text, generate_regex |
+| computation | 21 | calculate_mortgage, calculate_compound_interest, calculate_descriptive_stats |
 | compliance | 12 | verify_vat_number, screen_sanctions_modular, validate_pain001 |
 | scraping | 4 | extract_product_data, extract_pricing_table |
 | action | 5 | send_email, post_webhook, create_invoice |
