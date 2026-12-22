@@ -251,3 +251,16 @@ Claude Desktop / any stdio client:
 
 - `VERIFYFLOW_API_KEY` is optional — without it the five free validators run in anonymous capacity and the ISO 20022 validators answer the API's honest `401 api-key-required`.
 - The hosted x402 surface (remote streamable-HTTP, 13 tools incl. bundled packs) stays the agent-native path with per-call micropayments; this stdio mirror is the local/self-host path. Both carry the same provenance law.
+
+## Six tool categories (per-call x402 pricing)
+
+| Category | Tools | Examples |
+|---|---|---|
+| financial | 8 | verify_iban_with_registry, get_stock_quote, get_crypto_price |
+| security | 6 | check_ip_reputation, analyze_jwt, check_email_breach |
+| computation | 11 | calculate_mortgage, hash_text, generate_regex |
+| compliance | 12 | verify_vat_number, screen_sanctions_modular, validate_pain001 |
+| scraping | 4 | extract_product_data, extract_pricing_table |
+| action | 5 | send_email, post_webhook, create_invoice |
+
+Public catalog page (reads the code registry, never hardcoded): `/[locale]/tools/mcp-catalog` on verifyflow.iransazeherp.ir · full table: `docs/TOOLS_CATALOG.md` (sanjesh-baan repo).
