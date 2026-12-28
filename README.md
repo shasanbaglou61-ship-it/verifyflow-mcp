@@ -15,6 +15,25 @@
 
 ---
 
+## Direct x402 Payment (no FluxA needed)
+
+Besides the MCP endpoint above, VerifyFlow exposes a **standalone REST data plane** with a direct
+x402 v2 onchain rail on Solana - any x402-capable agent can pay **without any marketplace, account, or API key**:
+
+| Endpoint | Price | What it does |
+|---|---|---|
+| `GET https://verifyflow.iransazeherp.ir/agentapi/x402/v1/text-stats?text=...` | $0.001 | chars, words, sentences, reading time, Flesch |
+| `GET .../x402/v1/hash?text=...&algo=sha256` | $0.001 | SHA-1/256/512 |
+| `GET .../x402/v1/jalali?date=2026-12-28` | $0.002 | Jalali <-> Gregorian |
+| `GET .../x402/v1/iban?iban=DE89...` | $0.002 | ISO 13616 IBAN validation |
+
+- **Network:** `solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp` (mainnet-beta), native USDC (6 decimals)
+- **payTo:** `2N3Rv59sqRD1k9XnGBPpdsTWXtvvAq4CF3juNUVw34V5` (operator's own wallet - the server holds no keys and signs nothing)
+- **Facilitator:** `https://facilitator.payai.network` (verify + settle, no API key required)
+- **Flow:** unpaid call -> HTTP **402** with `PAYMENT-REQUIRED` (base64 x402 v2 requirements) -> pay via the facilitator -> retry with `PAYMENT-SIGNATURE` -> `200` + `PAYMENT-RESPONSE`
+- **Machine discovery:** `GET .../agentapi/.well-known/x402.json` | agent-readable summary: `GET .../agentapi/llms.txt`
+- **Full buyer guide:** `GET .../agentapi/docs/x402-direct.md`
+
 ## What it does
 
 - **Verifies payments on-chain.** Every x402 payment is matched against a *real* RPC receipt (ERC-20 `Transfer` log → our receiving wallet), summed per token with explicit decimals — USDT on BNB Chain is 18 decimals, every other pinned token is 6. No arithmetic shortcuts, no guessing.
