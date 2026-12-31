@@ -2,12 +2,12 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.shasanbaglou61-ship-it/verifyflow",
   "title": "VerifyFlow",
-  "description": "Financial & security verification for AI agents — 56 tools, x402 micropayments on 9 networks.",
-  "version": "1.8.1",
+  "description": "Financial & security verification for AI agents — 56 tools, x402 micropayments on 9 networks (8 EVM + Solana).",
   "repository": {
-    "url": "https://github.com/shasanbaglou61-ship-it/verifyflow-mcp",
+    "url": "https://github.com/shasanbaglou61-ship-it/sanjesh-baan",
     "source": "github"
   },
+  "version": "1.8.1",
   "remotes": [
     {
       "type": "streamable-http",
@@ -78,17 +78,17 @@
         "schedule_reminder",
         "trigger_workflow"
       ],
-      "note": "سفر ۱۰۹ «ابزارگاه» — 46 tools total (13 pre-existing + 33 new across six categories); every tool carries its own x402 price above"
+      "note": "سفر ۱۰۹ «ابزارگاه» — 56 tools total (13 pre-existing + 33 sfer-109 + 10 sfer-119 across six categories); every tool carries its own x402 price above"
     }
   },
   "tools": [
     {
       "name": "verify_iban_with_registry",
       "tier": "premium",
-      "priceUsd": 0.01,
+      "priceUsd": 0.002,
       "description": "اعتبارسنجی IBAN (ISO 13616 mod-97) با غنی‌سازی رجیستری بانکی ۸۶ کشور و برچسب منبع صادقانه. زمانی: پیش از پرداخت یا ذخیرهٔ حساب بانکی مشتری. زمانی نه: ساخت IBAN از حساب ملی — generate_iban_from_bban.",
       "x402": {
-        "priceUsd": 0.01,
+        "priceUsd": 0.002,
         "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
         "networks": [
           "base",
@@ -98,22 +98,31 @@
           "arbitrum",
           "optimism",
           "avalanche",
-          "worldchain"
+          "worldchain",
+          "solana"
         ],
         "assets": [
           "USDC",
           "USDT"
         ],
-        "accepts": 24
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
       }
     },
     {
       "name": "validate_card_bin_registry",
       "tier": "premium",
-      "priceUsd": 0.008,
+      "priceUsd": 0.002,
       "description": "بررسی کارت: Luhn، تشخیص شبکه و بانک BIN از رجیستری رسمی/غیررسمی با source_note. زمانی: اعتبارسنجی کارت ورودی مشتری پیش از شارژ. زمانی نه: شناسهٔ IBAN — verify_iban_with_registry.",
       "x402": {
-        "priceUsd": 0.008,
+        "priceUsd": 0.002,
         "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
         "networks": [
           "base",
@@ -123,120 +132,29 @@
           "arbitrum",
           "optimism",
           "avalanche",
-          "worldchain"
+          "worldchain",
+          "solana"
         ],
         "assets": [
           "USDC",
           "USDT"
         ],
-        "accepts": 24
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
       }
     },
     {
       "name": "verify_email_mx_spf_dmarc",
       "tier": "premium",
-      "priceUsd": 0.008,
-      "description": "تحویل‌پذیری ایمیل: syntax، disposable و MX واقعی DNS؛ hasMx:null یعنی خطای DNS نه حساب بد. زمانی: پاک‌سازی فهرست ایمیل پیش از کمپین. زمانی نه: تضمین صندوق/SMTP زنده — فاز یک فقط DNS است.",
-      "x402": {
-        "priceUsd": 0.008,
-        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
-        "networks": [
-          "base",
-          "celo",
-          "bnb",
-          "polygon",
-          "arbitrum",
-          "optimism",
-          "avalanche",
-          "worldchain"
-        ],
-        "assets": [
-          "USDC",
-          "USDT"
-        ],
-        "accepts": 24
-      }
-    },
-    {
-      "name": "verify_vat_number",
-      "tier": "premium",
-      "priceUsd": 0.005,
-      "description": "اعتبارسنجی شمارهٔ VAT: قالب رسمی کشور + چک‌رقم الگوریتمی؛ verified فقط برای الگوی رسمی. زمانی: پالایش شناسهٔ مالیاتی پیش از فاکتور. زمانی نه: استعلام ثبت فعال شرکت در رجیستری — این ابزار قالب/چک‌رقم است.",
-      "x402": {
-        "priceUsd": 0.005,
-        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
-        "networks": [
-          "base",
-          "celo",
-          "bnb",
-          "polygon",
-          "arbitrum",
-          "optimism",
-          "avalanche",
-          "worldchain"
-        ],
-        "assets": [
-          "USDC",
-          "USDT"
-        ],
-        "accepts": 24
-      }
-    },
-    {
-      "name": "search_institutions",
-      "tier": "premium",
-      "priceUsd": 0.005,
-      "description": "جست‌وجوی بانک در رجیستری داخلی (نام/کد/BIC) — آفلاین و بدون ارسال PII؛ نتیجهٔ خالی یعنی «در رجیستری نیست». زمانی: یافتن نام رسمی/BIC بانک برای UI یا پرداخت. زمانی نه: فرادادهٔ یک بانک با کد معلوم — lookup_bank_metadata.",
-      "x402": {
-        "priceUsd": 0.005,
-        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
-        "networks": [
-          "base",
-          "celo",
-          "bnb",
-          "polygon",
-          "arbitrum",
-          "optimism",
-          "avalanche",
-          "worldchain"
-        ],
-        "assets": [
-          "USDC",
-          "USDT"
-        ],
-        "accepts": 24
-      }
-    },
-    {
-      "name": "generate_iban_from_bban",
-      "tier": "premium",
-      "priceUsd": 0.005,
-      "description": "ساخت IBAN با چک‌رقم mod-97 از BBAN — قطعی و بدون هیچ تماس خارجی. زمانی: تبدیل حساب ملی مشتری به IBAN استاندارد. زمانی نه: اعتبارسنجی IBAN موجود — verify_iban_with_registry.",
-      "x402": {
-        "priceUsd": 0.005,
-        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
-        "networks": [
-          "base",
-          "celo",
-          "bnb",
-          "polygon",
-          "arbitrum",
-          "optimism",
-          "avalanche",
-          "worldchain"
-        ],
-        "assets": [
-          "USDC",
-          "USDT"
-        ],
-        "accepts": 24
-      }
-    },
-    {
-      "name": "lookup_bank_metadata",
-      "tier": "premium",
       "priceUsd": 0.003,
-      "description": "فرادادهٔ بانک (نام رسمی + BIC + طبقهٔ منبع) از رجیستری داخلی؛ نبودِ رکورد = found:false صادقانه. زمانی: غنی‌سازی IBAN/کد بانک پیش از پرداخت. زمانی نه: جست‌وجوی فازی با نام ناقص — search_institutions.",
+      "description": "تحویل‌پذیری ایمیل: syntax، disposable و MX واقعی DNS؛ hasMx:null یعنی خطای DNS نه حساب بد. زمانی: پاک‌سازی فهرست ایمیل پیش از کمپین. زمانی نه: تضمین صندوق/SMTP زنده — فاز یک فقط DNS است.",
       "x402": {
         "priceUsd": 0.003,
         "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
@@ -248,20 +166,437 @@
           "arbitrum",
           "optimism",
           "avalanche",
-          "worldchain"
+          "worldchain",
+          "solana"
         ],
         "assets": [
           "USDC",
           "USDT"
         ],
-        "accepts": 24
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "verify_vat_number",
+      "tier": "premium",
+      "priceUsd": 0.003,
+      "description": "اعتبارسنجی شمارهٔ VAT: قالب رسمی کشور + چک‌رقم الگوریتمی؛ verified فقط برای الگوی رسمی. زمانی: پالایش شناسهٔ مالیاتی پیش از فاکتور. زمانی نه: استعلام ثبت فعال شرکت در رجیستری — این ابزار قالب/چک‌رقم است.",
+      "x402": {
+        "priceUsd": 0.003,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "search_institutions",
+      "tier": "premium",
+      "priceUsd": 0.002,
+      "description": "جست‌وجوی بانک در رجیستری داخلی (نام/کد/BIC) — آفلاین و بدون ارسال PII؛ نتیجهٔ خالی یعنی «در رجیستری نیست». زمانی: یافتن نام رسمی/BIC بانک برای UI یا پرداخت. زمانی نه: فرادادهٔ یک بانک با کد معلوم — lookup_bank_metadata.",
+      "x402": {
+        "priceUsd": 0.002,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "generate_iban_from_bban",
+      "tier": "premium",
+      "priceUsd": 0.002,
+      "description": "ساخت IBAN با چک‌رقم mod-97 از BBAN — قطعی و بدون هیچ تماس خارجی. زمانی: تبدیل حساب ملی مشتری به IBAN استاندارد. زمانی نه: اعتبارسنجی IBAN موجود — verify_iban_with_registry.",
+      "x402": {
+        "priceUsd": 0.002,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "lookup_bank_metadata",
+      "tier": "premium",
+      "priceUsd": 0.002,
+      "description": "فرادادهٔ بانک (نام رسمی + BIC + طبقهٔ منبع) از رجیستری داخلی؛ نبودِ رکورد = found:false صادقانه. زمانی: غنی‌سازی IBAN/کد بانک پیش از پرداخت. زمانی نه: جست‌وجوی فازی با نام ناقص — search_institutions.",
+      "x402": {
+        "priceUsd": 0.002,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
       }
     },
     {
       "name": "screen_sanctions_modular",
       "tier": "premium",
-      "priceUsd": 0.004,
+      "priceUsd": 0.002,
       "description": "غربالگری تحریم نام/آدرس روی فهرست SDN محلی ادمین (مطابقت دقیق)؛ بدون فهرست = صادقانه unavailable؛ PII بیرون نمی‌رود. زمانی: چک پیش‌پرداخت گیرندهٔ نو. زمانی نه: غربالگری انبوه/فازی — مطابقت دقیق است.",
+      "x402": {
+        "priceUsd": 0.002,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "validate_pain001",
+      "tier": "premium",
+      "priceUsd": 0.002,
+      "description": "پیش‌اعتبارسنجی کل فایل ISO 20022 pain.001 در یک فراخوانی (چک‌رقم IBAN همهٔ تراکنش‌ها + مغایرت شمارش/CtrlSum). زمانی: پیش از ارسال فایل انتقال اعتباری به بانک. زمانی نه: تک-IBAN — verify_iban_with_registry ارزان‌تر است.",
+      "x402": {
+        "priceUsd": 0.002,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "validate_pacs008",
+      "tier": "premium",
+      "priceUsd": 0.002,
+      "description": "پیش‌اعتبارسنجی کل فایل ISO 20022 pacs.008 در یک فراخوانی (UETR/مبلغ/ارز/IBAN طرفین/BICFI/تاریخ + مغایرت شمارش و جمع تسویه). زمانی: پیش از پذیرش پیام بانک-به-بانک. زمانی نه: تک-IBAN — ابزار تخصصی همان ارزان‌تر است.",
+      "x402": {
+        "priceUsd": 0.002,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "iso20022_error_catalog",
+      "tier": "premium",
+      "priceUsd": 0.001,
+      "description": "کاتالوگ چندزبانهٔ کدهای خطای ISO 20022 در ۱۲ زبان برای بومی‌سازی پیام‌ها. زمانی: پس از validate_pain001/validate_pacs008 برای نمایش به کاربر نهایی. زمانی نه: گزارش انگلیسی کافی است — فراخوانی اضافه هزینه دارد.",
+      "x402": {
+        "priceUsd": 0.001,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "validate_onboarding_pack",
+      "tier": "bundled",
+      "priceUsd": 0.005,
+      "description": "جریان کامل اعتبارسنجی چندشناسهٔ آنبوردینگ در یک فراخوانی (IBAN/کارت/ایمیل/VAT داده‌شده با همان موتورهای رسمی + جمع‌بندی). زمانی: آنبوردینگ مشتری با چند شناسهٔ هم‌زمان. زمانی نه: فقط یک شناسهٔ واحد — ابزار تخصصی همان شناسه ارزان‌تر است.",
+      "x402": {
+        "priceUsd": 0.005,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "prepare_payment_pack",
+      "tier": "bundled",
+      "priceUsd": 0.005,
+      "description": "جریان کامل آماده‌سازی پرداخت به یک IBAN در یک فراخوانی (اعتبارسنجی IBAN + فرادادهٔ بانک + غربالگری تحریم نام گیرنده). زمانی: پیش از ارسال/انتقال دارایی به گیرندهٔ نو. زمانی نه: فقط فرادادهٔ بانک بدون IBAN — lookup_bank_metadata ارزان‌تر است.",
+      "x402": {
+        "priceUsd": 0.005,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "get_crypto_price",
+      "tier": "premium",
+      "priceUsd": 0.003,
+      "description": "قیمت جاری رمزارز با تغییر ۲۴ساعته از API عمومی CoinGecko. زمانی: پیش از قیمت‌گذاری یا نمایش سبد رمزارز. زمانی نه: نرخ تبدیل ارز دولتی — get_forex_rate.",
+      "x402": {
+        "priceUsd": 0.003,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "get_forex_rate",
+      "tier": "premium",
+      "priceUsd": 0.003,
+      "description": "نرخ ارز مرجع ECB برای جفت ISO 4217. زمانی: تبدیل یا صدور فاکتور چندارزی. زمانی نه: قیمت رمزارز — get_crypto_price.",
+      "x402": {
+        "priceUsd": 0.003,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "get_stock_quote",
+      "tier": "premium",
+      "priceUsd": 0.004,
+      "description": "کوتِ جاری سهام از Alpha Vantage با کلید env (سقف رایگان ۲۵/روز). زمانی: نمایش قیمت روز نماد در داشبورد. زمانی نه: قیمت تاریخی کامل — سقف سرویس اجازه نمی‌دهد.",
       "x402": {
         "priceUsd": 0.004,
         "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
@@ -273,222 +608,31 @@
           "arbitrum",
           "optimism",
           "avalanche",
-          "worldchain"
+          "worldchain",
+          "solana"
         ],
         "assets": [
           "USDC",
           "USDT"
         ],
-        "accepts": 24
-      }
-    },
-    {
-      "name": "validate_pain001",
-      "tier": "premium",
-      "priceUsd": 0.05,
-      "description": "پیش‌اعتبارسنجی کل فایل ISO 20022 pain.001 در یک فراخوانی (چک‌رقم IBAN همهٔ تراکنش‌ها + مغایرت شمارش/CtrlSum). زمانی: پیش از ارسال فایل انتقال اعتباری به بانک. زمانی نه: تک-IBAN — verify_iban_with_registry ارزان‌تر است.",
-      "x402": {
-        "priceUsd": 0.05,
-        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
-        "networks": [
-          "base",
-          "celo",
-          "bnb",
-          "polygon",
-          "arbitrum",
-          "optimism",
-          "avalanche",
-          "worldchain"
-        ],
-        "assets": [
-          "USDC",
-          "USDT"
-        ],
-        "accepts": 24
-      }
-    },
-    {
-      "name": "validate_pacs008",
-      "tier": "premium",
-      "priceUsd": 0.05,
-      "description": "پیش‌اعتبارسنجی کل فایل ISO 20022 pacs.008 در یک فراخوانی (UETR/مبلغ/ارز/IBAN طرفین/BICFI/تاریخ + مغایرت شمارش و جمع تسویه). زمانی: پیش از پذیرش پیام بانک-به-بانک. زمانی نه: تک-IBAN — ابزار تخصصی همان ارزان‌تر است.",
-      "x402": {
-        "priceUsd": 0.05,
-        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
-        "networks": [
-          "base",
-          "celo",
-          "bnb",
-          "polygon",
-          "arbitrum",
-          "optimism",
-          "avalanche",
-          "worldchain"
-        ],
-        "assets": [
-          "USDC",
-          "USDT"
-        ],
-        "accepts": 24
-      }
-    },
-    {
-      "name": "iso20022_error_catalog",
-      "tier": "premium",
-      "priceUsd": 0.002,
-      "description": "کاتالوگ چندزبانهٔ کدهای خطای ISO 20022 در ۱۲ زبان برای بومی‌سازی پیام‌ها. زمانی: پس از validate_pain001/validate_pacs008 برای نمایش به کاربر نهایی. زمانی نه: گزارش انگلیسی کافی است — فراخوانی اضافه هزینه دارد.",
-      "x402": {
-        "priceUsd": 0.002,
-        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
-        "networks": [
-          "base",
-          "celo",
-          "bnb",
-          "polygon",
-          "arbitrum",
-          "optimism",
-          "avalanche",
-          "worldchain"
-        ],
-        "assets": [
-          "USDC",
-          "USDT"
-        ],
-        "accepts": 24
-      }
-    },
-    {
-      "name": "validate_onboarding_pack",
-      "tier": "bundled",
-      "priceUsd": 0.04,
-      "description": "جریان کامل اعتبارسنجی چندشناسهٔ آنبوردینگ در یک فراخوانی (IBAN/کارت/ایمیل/VAT داده‌شده با همان موتورهای رسمی + جمع‌بندی). زمانی: آنبوردینگ مشتری با چند شناسهٔ هم‌زمان. زمانی نه: فقط یک شناسهٔ واحد — ابزار تخصصی همان شناسه ارزان‌تر است.",
-      "x402": {
-        "priceUsd": 0.04,
-        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
-        "networks": [
-          "base",
-          "celo",
-          "bnb",
-          "polygon",
-          "arbitrum",
-          "optimism",
-          "avalanche",
-          "worldchain"
-        ],
-        "assets": [
-          "USDC",
-          "USDT"
-        ],
-        "accepts": 24
-      }
-    },
-    {
-      "name": "prepare_payment_pack",
-      "tier": "bundled",
-      "priceUsd": 0.03,
-      "description": "جریان کامل آماده‌سازی پرداخت به یک IBAN در یک فراخوانی (اعتبارسنجی IBAN + فرادادهٔ بانک + غربالگری تحریم نام گیرنده). زمانی: پیش از ارسال/انتقال دارایی به گیرندهٔ نو. زمانی نه: فقط فرادادهٔ بانک بدون IBAN — lookup_bank_metadata ارزان‌تر است.",
-      "x402": {
-        "priceUsd": 0.03,
-        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
-        "networks": [
-          "base",
-          "celo",
-          "bnb",
-          "polygon",
-          "arbitrum",
-          "optimism",
-          "avalanche",
-          "worldchain"
-        ],
-        "assets": [
-          "USDC",
-          "USDT"
-        ],
-        "accepts": 24
-      }
-    },
-    {
-      "name": "get_crypto_price",
-      "tier": "premium",
-      "priceUsd": 0.01,
-      "description": "قیمت جاری رمزارز با تغییر ۲۴ساعته از API عمومی CoinGecko. زمانی: پیش از قیمت‌گذاری یا نمایش سبد رمزارز. زمانی نه: نرخ تبدیل ارز دولتی — get_forex_rate.",
-      "x402": {
-        "priceUsd": 0.01,
-        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
-        "networks": [
-          "base",
-          "celo",
-          "bnb",
-          "polygon",
-          "arbitrum",
-          "optimism",
-          "avalanche",
-          "worldchain"
-        ],
-        "assets": [
-          "USDC",
-          "USDT"
-        ],
-        "accepts": 24
-      }
-    },
-    {
-      "name": "get_forex_rate",
-      "tier": "premium",
-      "priceUsd": 0.01,
-      "description": "نرخ ارز مرجع ECB برای جفت ISO 4217. زمانی: تبدیل یا صدور فاکتور چندارزی. زمانی نه: قیمت رمزارز — get_crypto_price.",
-      "x402": {
-        "priceUsd": 0.01,
-        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
-        "networks": [
-          "base",
-          "celo",
-          "bnb",
-          "polygon",
-          "arbitrum",
-          "optimism",
-          "avalanche",
-          "worldchain"
-        ],
-        "assets": [
-          "USDC",
-          "USDT"
-        ],
-        "accepts": 24
-      }
-    },
-    {
-      "name": "get_stock_quote",
-      "tier": "premium",
-      "priceUsd": 0.02,
-      "description": "کوتِ جاری سهام از Alpha Vantage با کلید env (سقف رایگان ۲۵/روز). زمانی: نمایش قیمت روز نماد در داشبورد. زمانی نه: قیمت تاریخی کامل — سقف سرویس اجازه نمی‌دهد.",
-      "x402": {
-        "priceUsd": 0.02,
-        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
-        "networks": [
-          "base",
-          "celo",
-          "bnb",
-          "polygon",
-          "arbitrum",
-          "optimism",
-          "avalanche",
-          "worldchain"
-        ],
-        "assets": [
-          "USDC",
-          "USDT"
-        ],
-        "accepts": 24
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
       }
     },
     {
       "name": "get_sec_filing",
       "tier": "premium",
-      "priceUsd": 0.05,
+      "priceUsd": 0.004,
       "description": "جست‌وجوی پرونده‌های SEC EDGAR با متادیتای رسمی؛ خلاصهٔ AI اختیاری با AvalAI. زمانی: پژوهش سرمایه‌گذاری یا انطباق. زمانی نه: دادهٔ لحظه‌ای بازار — get_stock_quote.",
       "x402": {
-        "priceUsd": 0.05,
+        "priceUsd": 0.004,
         "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
         "networks": [
           "base",
@@ -498,170 +642,29 @@
           "arbitrum",
           "optimism",
           "avalanche",
-          "worldchain"
+          "worldchain",
+          "solana"
         ],
         "assets": [
           "USDC",
           "USDT"
         ],
-        "accepts": 24
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
       }
     },
     {
       "name": "calc_financial_metric",
       "tier": "premium",
-      "priceUsd": 0.005,
-      "description": "محاسبهٔ محلی نسبت‌های مالی (P/E، EPS، EBITDA، ROE و …) روی JSON ورودی. زمانی: غنی‌سازی گزارش مالی از دادهٔ خودتان. زمانی نه: واکشی دادهٔ بازار — ابزارهای get_*.",
-      "x402": {
-        "priceUsd": 0.005,
-        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
-        "networks": [
-          "base",
-          "celo",
-          "bnb",
-          "polygon",
-          "arbitrum",
-          "optimism",
-          "avalanche",
-          "worldchain"
-        ],
-        "assets": [
-          "USDC",
-          "USDT"
-        ],
-        "accepts": 24
-      }
-    },
-    {
-      "name": "analyze_jwt",
-      "tier": "premium",
-      "priceUsd": 0.005,
-      "description": "تحلیل JWT محلی: header/payload/زمان‌ها + وارسی امضا فقط با کلید داده‌شده. زمانی: اشکال‌زدایی نشست/توکن در پشتیبانی. زمانی نه: تأیید اعتبار بی‌کلید — verified:null صادقانه می‌ماند.",
-      "x402": {
-        "priceUsd": 0.005,
-        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
-        "networks": [
-          "base",
-          "celo",
-          "bnb",
-          "polygon",
-          "arbitrum",
-          "optimism",
-          "avalanche",
-          "worldchain"
-        ],
-        "assets": [
-          "USDC",
-          "USDT"
-        ],
-        "accepts": 24
-      }
-    },
-    {
-      "name": "check_domain_security",
-      "tier": "premium",
-      "priceUsd": 0.01,
-      "description": "بررسی SPF/DMARC/DKIM/MX/CAA از DNS زندهٔ دامنه. زمانی: پیش از ارسال کمپین ایمیل یا ارزیابی فروشنده. زمانی نه: حکم اعتبار IP — check_ip_reputation.",
-      "x402": {
-        "priceUsd": 0.01,
-        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
-        "networks": [
-          "base",
-          "celo",
-          "bnb",
-          "polygon",
-          "arbitrum",
-          "optimism",
-          "avalanche",
-          "worldchain"
-        ],
-        "assets": [
-          "USDC",
-          "USDT"
-        ],
-        "accepts": 24
-      }
-    },
-    {
-      "name": "check_ip_reputation",
-      "tier": "premium",
-      "priceUsd": 0.02,
-      "description": "حکم اعتبار IP از AbuseIPDB (score ۰-۱۰۰ + گزارش‌ها) با کلید env. زمانی: پیش از پذیرش ورود/پرداخت مشکوک. زمانی نه: DNS ایمیل — check_domain_security.",
-      "x402": {
-        "priceUsd": 0.02,
-        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
-        "networks": [
-          "base",
-          "celo",
-          "bnb",
-          "polygon",
-          "arbitrum",
-          "optimism",
-          "avalanche",
-          "worldchain"
-        ],
-        "assets": [
-          "USDC",
-          "USDT"
-        ],
-        "accepts": 24
-      }
-    },
-    {
-      "name": "check_email_breach",
-      "tier": "premium",
-      "priceUsd": 0.05,
-      "description": "نقض‌های شناخته‌شدهٔ ایمیل از HaveIBeenPwned رسمی با کلید env. زمانی: هشدار امنیتی کاربر یا آنبوردینگ. زمانی نه: تحویل‌پذیری صندوق — verify_email_mx_spf_dmarc.",
-      "x402": {
-        "priceUsd": 0.05,
-        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
-        "networks": [
-          "base",
-          "celo",
-          "bnb",
-          "polygon",
-          "arbitrum",
-          "optimism",
-          "avalanche",
-          "worldchain"
-        ],
-        "assets": [
-          "USDC",
-          "USDT"
-        ],
-        "accepts": 24
-      }
-    },
-    {
-      "name": "scan_url_risk",
-      "tier": "premium",
-      "priceUsd": 0.03,
-      "description": "بررسی URL در Google Safe Browsing (+PhishTank اختیاری) برای مالور/فیشینگ. زمانی: پیش از کلیک/ارسال لینک به کاربر. زمانی نه: بررسی دامنهٔ ایمیل فرستنده — check_domain_security.",
-      "x402": {
-        "priceUsd": 0.03,
-        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
-        "networks": [
-          "base",
-          "celo",
-          "bnb",
-          "polygon",
-          "arbitrum",
-          "optimism",
-          "avalanche",
-          "worldchain"
-        ],
-        "assets": [
-          "USDC",
-          "USDT"
-        ],
-        "accepts": 24
-      }
-    },
-    {
-      "name": "calculate_mortgage",
-      "tier": "premium",
       "priceUsd": 0.002,
-      "description": "قسط ماهانهٔ وام/رهن با سود سالانه و کل بهره. زمانی: مقایسهٔ طرح خرید مسکن/تسهیل. زمانی نه: جدول اقساط کامل — calculate_loan_amortization.",
+      "description": "محاسبهٔ محلی نسبت‌های مالی (P/E، EPS، EBITDA، ROE و …) روی JSON ورودی. زمانی: غنی‌سازی گزارش مالی از دادهٔ خودتان. زمانی نه: واکشی دادهٔ بازار — ابزارهای get_*.",
       "x402": {
         "priceUsd": 0.002,
         "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
@@ -673,20 +676,63 @@
           "arbitrum",
           "optimism",
           "avalanche",
-          "worldchain"
+          "worldchain",
+          "solana"
         ],
         "assets": [
           "USDC",
           "USDT"
         ],
-        "accepts": 24
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
       }
     },
     {
-      "name": "calculate_loan_amortization",
+      "name": "analyze_jwt",
+      "tier": "premium",
+      "priceUsd": 0.002,
+      "description": "تحلیل JWT محلی: header/payload/زمان‌ها + وارسی امضا فقط با کلید داده‌شده. زمانی: اشکال‌زدایی نشست/توکن در پشتیبانی. زمانی نه: تأیید اعتبار بی‌کلید — verified:null صادقانه می‌ماند.",
+      "x402": {
+        "priceUsd": 0.002,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "check_domain_security",
       "tier": "premium",
       "priceUsd": 0.003,
-      "description": "جدول کامل اقساط قسط-به‌قسط (سود/اصل/مانده تا ۱۲۰۰ ماه). زمانی: پیش‌نمایش بازپرداخت برای مشتری. زمانی نه: فقط قسط ماهانه — calculate_mortgage ارزان‌تر.",
+      "description": "بررسی SPF/DMARC/DKIM/MX/CAA از DNS زندهٔ دامنه. زمانی: پیش از ارسال کمپین ایمیل یا ارزیابی فروشنده. زمانی نه: حکم اعتبار IP — check_ip_reputation.",
       "x402": {
         "priceUsd": 0.003,
         "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
@@ -698,22 +744,31 @@
           "arbitrum",
           "optimism",
           "avalanche",
-          "worldchain"
+          "worldchain",
+          "solana"
         ],
         "assets": [
           "USDC",
           "USDT"
         ],
-        "accepts": 24
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
       }
     },
     {
-      "name": "calculate_option_price",
+      "name": "check_ip_reputation",
       "tier": "premium",
-      "priceUsd": 0.005,
-      "description": "قیمت‌گذاری اپشن اروپایی Black-Scholes با Greeks کامل. زمانی: سناریوسازی پوشش ریسک و آموزش. زمانی نه: قیمت‌گذاری اپشن آمریکایی — مدل اروپایی است و صادقانه می‌گوید.",
+      "priceUsd": 0.004,
+      "description": "حکم اعتبار IP از AbuseIPDB (score ۰-۱۰۰ + گزارش‌ها) با کلید env. زمانی: پیش از پذیرش ورود/پرداخت مشکوک. زمانی نه: DNS ایمیل — check_domain_security.",
       "x402": {
-        "priceUsd": 0.005,
+        "priceUsd": 0.004,
         "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
         "networks": [
           "base",
@@ -723,20 +778,131 @@
           "arbitrum",
           "optimism",
           "avalanche",
-          "worldchain"
+          "worldchain",
+          "solana"
         ],
         "assets": [
           "USDC",
           "USDT"
         ],
-        "accepts": 24
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
       }
     },
     {
-      "name": "calculate_tax_vat",
+      "name": "check_email_breach",
+      "tier": "premium",
+      "priceUsd": 0.004,
+      "description": "نقض‌های شناخته‌شدهٔ ایمیل از HaveIBeenPwned رسمی با کلید env. زمانی: هشدار امنیتی کاربر یا آنبوردینگ. زمانی نه: تحویل‌پذیری صندوق — verify_email_mx_spf_dmarc.",
+      "x402": {
+        "priceUsd": 0.004,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "scan_url_risk",
+      "tier": "premium",
+      "priceUsd": 0.004,
+      "description": "بررسی URL در Google Safe Browsing (+PhishTank اختیاری) برای مالور/فیشینگ. زمانی: پیش از کلیک/ارسال لینک به کاربر. زمانی نه: بررسی دامنهٔ ایمیل فرستنده — check_domain_security.",
+      "x402": {
+        "priceUsd": 0.004,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "calculate_mortgage",
+      "tier": "premium",
+      "priceUsd": 0.001,
+      "description": "قسط ماهانهٔ وام/رهن با سود سالانه و کل بهره. زمانی: مقایسهٔ طرح خرید مسکن/تسهیل. زمانی نه: جدول اقساط کامل — calculate_loan_amortization.",
+      "x402": {
+        "priceUsd": 0.001,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "calculate_loan_amortization",
       "tier": "premium",
       "priceUsd": 0.002,
-      "description": "محاسبهٔ VAT با کاتالوگ رسمی نرخ چندکشوری یا نرخ صریح. زمانی: فاکتور بین‌المللی و برآورد مالیات. زمانی نه: اعتبارسنجی شمارهٔ VAT — validate_vat_eu.",
+      "description": "جدول کامل اقساط قسط-به‌قسط (سود/اصل/مانده تا ۱۲۰۰ ماه). زمانی: پیش‌نمایش بازپرداخت برای مشتری. زمانی نه: فقط قسط ماهانه — calculate_mortgage ارزان‌تر.",
       "x402": {
         "priceUsd": 0.002,
         "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
@@ -748,13 +914,90 @@
           "arbitrum",
           "optimism",
           "avalanche",
-          "worldchain"
+          "worldchain",
+          "solana"
         ],
         "assets": [
           "USDC",
           "USDT"
         ],
-        "accepts": 24
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "calculate_option_price",
+      "tier": "premium",
+      "priceUsd": 0.002,
+      "description": "قیمت‌گذاری اپشن اروپایی Black-Scholes با Greeks کامل. زمانی: سناریوسازی پوشش ریسک و آموزش. زمانی نه: قیمت‌گذاری اپشن آمریکایی — مدل اروپایی است و صادقانه می‌گوید.",
+      "x402": {
+        "priceUsd": 0.002,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "calculate_tax_vat",
+      "tier": "premium",
+      "priceUsd": 0.001,
+      "description": "محاسبهٔ VAT با کاتالوگ رسمی نرخ چندکشوری یا نرخ صریح. زمانی: فاکتور بین‌المللی و برآورد مالیات. زمانی نه: اعتبارسنجی شمارهٔ VAT — validate_vat_eu.",
+      "x402": {
+        "priceUsd": 0.001,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
       }
     },
     {
@@ -773,20 +1016,29 @@
           "arbitrum",
           "optimism",
           "avalanche",
-          "worldchain"
+          "worldchain",
+          "solana"
         ],
         "assets": [
           "USDC",
           "USDT"
         ],
-        "accepts": 24
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
       }
     },
     {
       "name": "generate_uuid",
       "tier": "premium",
       "priceUsd": 0.001,
-      "description": "تولید شناسه: UUID v4، UUID v7 زمان‌ترتیبی یا ULID. زمانی: کلید رکورد/تراکنش در برنامهٔ شما. زمانی نه: هش دادهٔ معلوم — hash_text.",
+      "description": "تولید شناسهٔ یکتا: UUID v4 تصادفی، UUID v7 زمان‌ترتیبی یا ULID؛ تا ۱۰۰ مورد در یک فراخوانی. زمانی: کلید رکورد/تراکنش، شناسهٔ درخواست برای تریس، یا idempotency-key در برنامهٔ شما. زمانی نه: هش دادهٔ معلوم — hash_text؛ یا شناسهٔ نیازمند معنای دامنه‌ای.",
       "x402": {
         "priceUsd": 0.001,
         "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
@@ -798,20 +1050,29 @@
           "arbitrum",
           "optimism",
           "avalanche",
-          "worldchain"
+          "worldchain",
+          "solana"
         ],
         "assets": [
           "USDC",
           "USDT"
         ],
-        "accepts": 24
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
       }
     },
     {
       "name": "hash_text",
       "tier": "premium",
       "priceUsd": 0.001,
-      "description": "هش قطعی متن: SHA-256/512، MD5، SHA-3، BLAKE2 و HMAC-SHA256. زمانی: اثرانگشت داده یا راستی‌آزمایی یکتایی. زمانی نه: رمزگذاری — این ابزار رمزنگاری معکوس‌پذیر نیست.",
+      "description": "هش قطعی و یک‌طرفهٔ متن تا ۱ مگابایت با ۱۰ الگوریتم node:crypto. زمانی: اثرانگشت داده، امضای webhook، راستی‌آزمایی یکتایی یا مقایسهٔ محتوا بدون ذخیرهٔ اصل. زمانی نه: ذخیرهٔ گذرواژه (scrypt/argon2 لازم است) و رمزگذاری معکوس‌پذیر.",
       "x402": {
         "priceUsd": 0.001,
         "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
@@ -823,13 +1084,22 @@
           "arbitrum",
           "optimism",
           "avalanche",
-          "worldchain"
+          "worldchain",
+          "solana"
         ],
         "assets": [
           "USDC",
           "USDT"
         ],
-        "accepts": 24
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
       }
     },
     {
@@ -848,13 +1118,22 @@
           "arbitrum",
           "optimism",
           "avalanche",
-          "worldchain"
+          "worldchain",
+          "solana"
         ],
         "assets": [
           "USDC",
           "USDT"
         ],
-        "accepts": 24
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
       }
     },
     {
@@ -873,13 +1152,22 @@
           "arbitrum",
           "optimism",
           "avalanche",
-          "worldchain"
+          "worldchain",
+          "solana"
         ],
         "assets": [
           "USDC",
           "USDT"
         ],
-        "accepts": 24
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
       }
     },
     {
@@ -898,22 +1186,371 @@
           "arbitrum",
           "optimism",
           "avalanche",
-          "worldchain"
+          "worldchain",
+          "solana"
         ],
         "assets": [
           "USDC",
           "USDT"
         ],
-        "accepts": 24
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "calculate_compound_interest",
+      "tier": "premium",
+      "priceUsd": 0.001,
+      "description": "ارزش آیندهٔ سرمایه با سود مرکب و آوردهٔ ماهانهٔ اختیاری. زمانی: برنامه‌ریزی پس‌انداز و مقایسهٔ نرخ‌ها. زمانی نه: جدول اقساط وام — calculate_loan_amortization.",
+      "x402": {
+        "priceUsd": 0.001,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "calculate_debt_payoff",
+      "tier": "premium",
+      "priceUsd": 0.002,
+      "description": "شبیه‌سازی تسویهٔ چندبدهی با استراتژی بهره‌محور یا کوچک‌ترین مانده. زمانی: برنامهٔ خروج از بدهی با rollover اقساط. زمانی نه: قسط وام واحد — calculate_mortgage.",
+      "x402": {
+        "priceUsd": 0.002,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "calculate_retirement_projection",
+      "tier": "premium",
+      "priceUsd": 0.001,
+      "description": "پیش‌بینی دارایی بازنشستگی اسمی و واقعی با تورم. زمانی: هدف‌گذاری پس‌انداز بلندمدت. زمانی نه: سود مرکب کوتاه‌مدت — calculate_compound_interest.",
+      "x402": {
+        "priceUsd": 0.001,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "calculate_inflation_real_value",
+      "tier": "premium",
+      "priceUsd": 0.001,
+      "description": "ارزش واقعی امروزِ یک مبلغ پس از تورم چندساله. زمانی: تعدیل قرارداد و مقایسهٔ تاریخی. زمانی نه: پیش‌بینی نرخ تورم آینده — نرخ را شما می‌دهید.",
+      "x402": {
+        "priceUsd": 0.001,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "calculate_break_even",
+      "tier": "premium",
+      "priceUsd": 0.001,
+      "description": "نقطهٔ سر‌به‌سر واحد و درآمد با هدف سود اختیاری. زمانی: قیمت‌گذاری محصول یا طرح توجیهی. زمانی نه: حاشیهٔ سود از درآمد کل — calculate_profit_margin.",
+      "x402": {
+        "priceUsd": 0.001,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "calculate_profit_margin",
+      "tier": "premium",
+      "priceUsd": 0.001,
+      "description": "حاشیهٔ سود ناخالص و درصد علايم‌گذاری از درآمد و هزینه. زمانی: گزارش سودآوری دوره. زمانی نه: شمارش واحد سر‌به‌سر — calculate_break_even.",
+      "x402": {
+        "priceUsd": 0.001,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "calculate_dti_ratio",
+      "tier": "premium",
+      "priceUsd": 0.001,
+      "description": "نسبت بدهی به درآمد ماهانه با آستانه‌های متعارف وام‌دهی. زمانی: پیش‌ارزیابی ظرفیت اقساط مشتری. زمانی نه: حکم اعتباری رسمی — خروجی اطلاعاتی است.",
+      "x402": {
+        "priceUsd": 0.001,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "calculate_descriptive_stats",
+      "tier": "premium",
+      "priceUsd": 0.002,
+      "description": "آمار توصیفی کامل یک آرایهٔ عددی با چارک درون‌یابی. زمانی: خلاصه‌سازی داده‌های عامل در یک فراخوانی. زمانی نه: تحلیل سری زمانی یا رگرسیون.",
+      "x402": {
+        "priceUsd": 0.002,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "calculate_date_difference",
+      "tier": "premium",
+      "priceUsd": 0.001,
+      "description": "اختلاف تاریخ به روز، هفته و روز کاری دوشنبه‌تا‌جمعه. زمانی: محاسبهٔ مهلت و دورهٔ قرارداد. زمانی نه: تقویم رسمی کشور خاص — تعطیلی محلی نمی‌داند.",
+      "x402": {
+        "priceUsd": 0.001,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "calculate_unit_convert",
+      "tier": "premium",
+      "priceUsd": 0.001,
+      "description": "تبدیل یکا در هشت خانواده با ضرایب ثابت قطعی. زمانی: نرمال‌سازی ورودی عامل و گزارش‌سازی. زمانی نه: نرخ ارز یا رمز — convert_currency و get_crypto_price.",
+      "x402": {
+        "priceUsd": 0.001,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
       }
     },
     {
       "name": "screen_sanctions_pep",
       "tier": "premium",
-      "priceUsd": 0.05,
+      "priceUsd": 0.003,
       "description": "غربالگری فازی نام + PEP روی فهرست‌های محلی ادمین با امتیاز شباهت. زمانی: چک پیش‌پرداخت/کای‌سی با نام‌های گویش‌متفاوت. زمانی نه: مطابقت دقیق کافی است — screen_sanctions_modular ارزان‌تر.",
       "x402": {
-        "priceUsd": 0.05,
+        "priceUsd": 0.003,
         "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
         "networks": [
           "base",
@@ -923,22 +1560,31 @@
           "arbitrum",
           "optimism",
           "avalanche",
-          "worldchain"
+          "worldchain",
+          "solana"
         ],
         "assets": [
           "USDC",
           "USDT"
         ],
-        "accepts": 24
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
       }
     },
     {
       "name": "validate_vat_eu",
       "tier": "premium",
-      "priceUsd": 0.05,
+      "priceUsd": 0.003,
       "description": "اعتبارسنجی VAT اروپا با راستی‌آزمایی زندهٔ VIES رسمی + تاریخچهٔ استعلام. زمانی: پیش از فاکتور صفر-نرخی داخل اتحادیه. زمانی نه: محاسبهٔ مبلغ مالیات — calculate_tax_vat.",
       "x402": {
-        "priceUsd": 0.05,
+        "priceUsd": 0.003,
         "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
         "networks": [
           "base",
@@ -948,22 +1594,31 @@
           "arbitrum",
           "optimism",
           "avalanche",
-          "worldchain"
+          "worldchain",
+          "solana"
         ],
         "assets": [
           "USDC",
           "USDT"
         ],
-        "accepts": 24
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
       }
     },
     {
       "name": "check_gdpr_compliance",
       "tier": "premium",
-      "priceUsd": 0.3,
+      "priceUsd": 0.005,
       "description": "تحلیل GDPR با AvalAI روی چک‌لیست هشت‌اصل ثبت‌شده. زمانی: پیش‌ارزیابی پردازش دادهٔ نو. زمانی نه: مشاورهٔ حقوقی رسمی — پاسخ AI است و صادقانه اعلام می‌شود.",
       "x402": {
-        "priceUsd": 0.3,
+        "priceUsd": 0.005,
         "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
         "networks": [
           "base",
@@ -973,22 +1628,31 @@
           "arbitrum",
           "optimism",
           "avalanche",
-          "worldchain"
+          "worldchain",
+          "solana"
         ],
         "assets": [
           "USDC",
           "USDT"
         ],
-        "accepts": 24
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
       }
     },
     {
       "name": "assess_contract_clauses",
       "tier": "premium",
-      "priceUsd": 0.5,
+      "priceUsd": 0.005,
       "description": "شناسایی بندهای پرخطر قرارداد (خسارت، فسخ، مالکیت فکری، انحصار) با AvalAI. زمانی: پیش‌بازبینی سریع پیش‌نویس قرارداد. زمانی نه: بازبینی حقوقی قطعی — حکم AI صادقانه برچسب دارد.",
       "x402": {
-        "priceUsd": 0.5,
+        "priceUsd": 0.005,
         "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
         "networks": [
           "base",
@@ -998,22 +1662,31 @@
           "arbitrum",
           "optimism",
           "avalanche",
-          "worldchain"
+          "worldchain",
+          "solana"
         ],
         "assets": [
           "USDC",
           "USDT"
         ],
-        "accepts": 24
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
       }
     },
     {
       "name": "extract_product_data",
       "tier": "premium",
-      "priceUsd": 0.1,
+      "priceUsd": 0.005,
       "description": "استخراج نام/قیمت/برند محصول از صفحهٔ HTML ایستا (JSON-LD/OpenGraph). زمانی: پایش قیمت رقبا و کاتالوگ‌سازی. زمانی نه: صفحات SPA وابسته به JS — رندر نداریم و صادقانه می‌گوییم.",
       "x402": {
-        "priceUsd": 0.1,
+        "priceUsd": 0.005,
         "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
         "networks": [
           "base",
@@ -1023,22 +1696,31 @@
           "arbitrum",
           "optimism",
           "avalanche",
-          "worldchain"
+          "worldchain",
+          "solana"
         ],
         "assets": [
           "USDC",
           "USDT"
         ],
-        "accepts": 24
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
       }
     },
     {
       "name": "extract_structured_data",
       "tier": "premium",
-      "priceUsd": 0.05,
+      "priceUsd": 0.005,
       "description": "استخراج همهٔ داده‌های schema.org (JSON-LD + microdata) از یک URL. زمانی: سئو-آدیت و غنی‌سازی داده. زمانی نه: فقط محصول — extract_product_data متمرکزتر است.",
       "x402": {
-        "priceUsd": 0.05,
+        "priceUsd": 0.005,
         "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
         "networks": [
           "base",
@@ -1048,22 +1730,31 @@
           "arbitrum",
           "optimism",
           "avalanche",
-          "worldchain"
+          "worldchain",
+          "solana"
         ],
         "assets": [
           "USDC",
           "USDT"
         ],
-        "accepts": 24
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
       }
     },
     {
       "name": "extract_contact_info",
       "tier": "premium",
-      "priceUsd": 0.08,
+      "priceUsd": 0.005,
       "description": "استخراج اطلاعات تماس عمومی صفحه: ایمیل/تلفن/آدرس. زمانی: دستیار فروش و راستی‌آزمایی تماس. زمانی نه: فهرست تماس خصوصی — فقط دادهٔ عمومی صفحه؛ حریم خصوصی رعایت است.",
       "x402": {
-        "priceUsd": 0.08,
+        "priceUsd": 0.005,
         "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
         "networks": [
           "base",
@@ -1073,22 +1764,31 @@
           "arbitrum",
           "optimism",
           "avalanche",
-          "worldchain"
+          "worldchain",
+          "solana"
         ],
         "assets": [
           "USDC",
           "USDT"
         ],
-        "accepts": 24
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
       }
     },
     {
       "name": "extract_pricing_table",
       "tier": "premium",
-      "priceUsd": 0.15,
+      "priceUsd": 0.005,
       "description": "استخراج جدول قیمت‌ها/پلن‌ها از صفحهٔ قیمت‌گذاری عمومی. زمانی: قیاس پلن‌ها و هوش رقابتی. زمانی نه: یک محصول واحد — extract_product_data.",
       "x402": {
-        "priceUsd": 0.15,
+        "priceUsd": 0.005,
         "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
         "networks": [
           "base",
@@ -1098,22 +1798,31 @@
           "arbitrum",
           "optimism",
           "avalanche",
-          "worldchain"
+          "worldchain",
+          "solana"
         ],
         "assets": [
           "USDC",
           "USDT"
         ],
-        "accepts": 24
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
       }
     },
     {
       "name": "send_email",
       "tier": "premium",
-      "priceUsd": 0.02,
+      "priceUsd": 0.003,
       "description": "ارسال ایمیل تراکنشی از سرویس با رسیدِ تحویل صادقانه. زمانی: اعلان‌های جریان کاری عامل (رسید، خوش‌آمد). زمانی نه: مارکتینگ انبوه — این ابزار تراکنشی است، نه بولک.",
       "x402": {
-        "priceUsd": 0.02,
+        "priceUsd": 0.003,
         "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
         "networks": [
           "base",
@@ -1123,22 +1832,31 @@
           "arbitrum",
           "optimism",
           "avalanche",
-          "worldchain"
+          "worldchain",
+          "solana"
         ],
         "assets": [
           "USDC",
           "USDT"
         ],
-        "accepts": 24
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
       }
     },
     {
       "name": "create_invoice",
       "tier": "premium",
-      "priceUsd": 0.05,
+      "priceUsd": 0.004,
       "description": "تولید فاکتور PDF مینیمال + ثبت پایدار + ایمیل اختیاری. زمانی: رسید خرید/خدمات عامل در یک فراخوانی. زمانی نه: فاکتور مالیاتی رسمی کشور — رسید ماشینی است و صادقانه می‌گوید.",
       "x402": {
-        "priceUsd": 0.05,
+        "priceUsd": 0.004,
         "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
         "networks": [
           "base",
@@ -1148,22 +1866,31 @@
           "arbitrum",
           "optimism",
           "avalanche",
-          "worldchain"
+          "worldchain",
+          "solana"
         ],
         "assets": [
           "USDC",
           "USDT"
         ],
-        "accepts": 24
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
       }
     },
     {
       "name": "post_webhook",
       "tier": "premium",
-      "priceUsd": 0.02,
+      "priceUsd": 0.003,
       "description": "POST امضاشدهٔ HMAC-SHA256 به URL شما با retry و گزارش تلاش‌ها. زمانی: اتصال رویداد عامل به backend خودتان. زمانی نه: گیرندهٔ بی‌پشتوانهٔ HTTPS — گارد SSRF نشانی خصوصی را رد می‌کند.",
       "x402": {
-        "priceUsd": 0.02,
+        "priceUsd": 0.003,
         "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
         "networks": [
           "base",
@@ -1173,22 +1900,31 @@
           "arbitrum",
           "optimism",
           "avalanche",
-          "worldchain"
+          "worldchain",
+          "solana"
         ],
         "assets": [
           "USDC",
           "USDT"
         ],
-        "accepts": 24
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
       }
     },
     {
       "name": "schedule_reminder",
       "tier": "premium",
-      "priceUsd": 0.01,
+      "priceUsd": 0.004,
       "description": "یادآور پایدار کرون‌محور با تحویل ایمیل یا وب‌هوک در سررسید. زمانی: پیگیری‌های دیرهنگام جریان کاری. زمانی نه: اجرای تکرارشوندهٔ همیشه — این یادآور یک‌بارمصرف است.",
       "x402": {
-        "priceUsd": 0.01,
+        "priceUsd": 0.004,
         "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
         "networks": [
           "base",
@@ -1198,22 +1934,31 @@
           "arbitrum",
           "optimism",
           "avalanche",
-          "worldchain"
+          "worldchain",
+          "solana"
         ],
         "assets": [
           "USDC",
           "USDT"
         ],
-        "accepts": 24
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
       }
     },
     {
       "name": "trigger_workflow",
       "tier": "premium",
-      "priceUsd": 0.05,
+      "priceUsd": 0.004,
       "description": "زنجیرهٔ تا ۱۰ ابزار موجود در یک فراخوانی با درون‌یابی نتایج ($N.path). زمانی: جریان چندگامی تکرارشونده (استخراج→محاسبه→اقدام). زمانی نه: تک-ابزار — همان ابزار مستقیم ارزان‌تر است.",
       "x402": {
-        "priceUsd": 0.05,
+        "priceUsd": 0.004,
         "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
         "networks": [
           "base",
@@ -1223,13 +1968,22 @@
           "arbitrum",
           "optimism",
           "avalanche",
-          "worldchain"
+          "worldchain",
+          "solana"
         ],
         "assets": [
           "USDC",
           "USDT"
         ],
-        "accepts": 24
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
       }
     }
   ]

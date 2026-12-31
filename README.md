@@ -18,7 +18,7 @@
 ## What it does
 
 - **Verifies payments on-chain.** Every x402 payment is matched against a *real* RPC receipt (ERC-20 `Transfer` log → our receiving wallet), summed per token with explicit decimals — USDT on BNB Chain is 18 decimals, every other pinned token is 6. No arithmetic shortcuts, no guessing.
-- **Charges for tools.** Each of the 56 paid tools carries a per-call price (from $0.001). Call `tools/call` without payment and the server answers HTTP **402** with a challenge listing all 24 accepted stablecoin routes across 8 chains — the agent signs locally and retries with `X-PAYMENT`.
+- **Charges for tools.** Each of the 56 paid tools carries a per-call price ($0.001-$0.005). Call `tools/call` without payment and the server answers HTTP **402** with a challenge listing all 25 accepted routes across 9 networks (8 EVM chains + Solana SPL) — the agent signs locally and retries with `X-PAYMENT`.
 - **Returns honest results.** Every paid response carries `data_source` (`official | unofficial | none`), `confidence` (`deterministic | official | unofficial | unknown`), `assumptions[]` and `disclaimer`. Missing data is `null` — never a guess. Unofficial enrichments always say why (`source_note`).
 
 ## Why it matters
@@ -51,7 +51,7 @@ curl -D - -X POST https://verifyflow.iransazeherp.ir/api/mcp \
   -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"try","version":"0.0.1"}}}'
 
-# 2) free catalog — 10 tools with per-call prices in _meta
+# 2) free catalog — 56 tools, each with per-call price in _meta
 curl -X POST https://verifyflow.iransazeherp.ir/api/mcp \
   -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -H "mcp-session-id: $SID" \
   -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
@@ -66,7 +66,7 @@ curl -X POST https://verifyflow.iransazeherp.ir/api/mcp \
 
 ## Tools (56 — served live by `tools/list`; pricing version 2026-12-31)
 
-Prices are per call, quoted in USD, payable in USDC/USDT via x402 across 8 EVM chains (24 accepted routes below). Pricing version: **2026-12-31** — single source is the app registry; these tables always mirror `/api/v1/tools` (agents also get 50 free tool calls per month before per-call pricing). Every response carries the honest provenance envelope (`data_source`, `source_note`, `assumptions`, `disclaimer`). Manifest descriptions follow the three-part contract: what it does / when to call / when NOT to call.
+Prices are per call, quoted in USD, payable in USDC/USDT via x402 across 9 networks (8 EVM chains + Solana; 25 accepted routes below). Pricing version: **2026-12-31** — single source is the app registry; these tables always mirror `/api/v1/tools` (agents also get 50 free tool calls per month before per-call pricing). Every response carries the honest provenance envelope (`data_source`, `source_note`, `assumptions`, `disclaimer`). Manifest descriptions follow the three-part contract: what it does / when to call / when NOT to call.
 
 ### Core verification (13)
 
