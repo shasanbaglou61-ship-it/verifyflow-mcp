@@ -11,6 +11,7 @@
 
 > **Live endpoint:** `POST https://verifyflow.iransazeherp.ir/api/mcp` — MCP `2025-06-18` over streamable HTTP.
 > **Machine discovery:** `GET https://verifyflow.iransazeherp.ir/.well-known/x402` → 8 networks · 24 accepted stablecoin routes (12 pins × 2 methods) · `payTo` · per-chain cap.
+> **SEP-2127 discovery:** MCP Server Card at `https://verifyflow.iransazeherp.ir/api/mcp/server-card` (`application/mcp-server-card+json`) · domain AI Catalog at `https://verifyflow.iransazeherp.ir/.well-known/ai-catalog.json` — static mirror on GitHub Pages: `.well-known/ai-catalog.json` + `server-card.json` (this repo, `/docs`).
 
 ---
 
