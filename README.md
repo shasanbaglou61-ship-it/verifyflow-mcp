@@ -63,56 +63,60 @@ curl -X POST https://verifyflow.iransazeherp.ir/api/mcp \
 
 **Human docs:** <https://verifyflow.iransazeherp.ir/docs> · **Agent machine card:** <https://verifyflow.iransazeherp.ir/llms.txt>
 
-## Tools (46 — served live by `tools/list`)
+## Tools (56 — served live by `tools/list`; pricing version 2026-12-31)
 
-Prices are per call, quoted in USD, payable in USDC/USDT via x402 across 8 EVM chains (24 accepted routes below). Every response carries the honest provenance envelope (`data_source`, `source_note`, `assumptions`, `disclaimer`). Manifest descriptions follow the three-part contract: what it does / when to call / when NOT to call.
+Prices are per call, quoted in USD, payable in USDC/USDT via x402 across 8 EVM chains (24 accepted routes below). Pricing version: **2026-12-31** — single source is the app registry; these tables always mirror `/api/v1/tools` (agents also get 50 free tool calls per month before per-call pricing). Every response carries the honest provenance envelope (`data_source`, `source_note`, `assumptions`, `disclaimer`). Manifest descriptions follow the three-part contract: what it does / when to call / when NOT to call.
 
 ### Core verification (13)
 
+
 | Tool | Tier | Price / call | What it does |
 |---|---|---|---|
-| `verify_iban_with_registry` | premium | $0.01 | IBAN checksum (mod-97) + bank enrichment from an 86-country registry |
-| `validate_card_bin_registry` | premium | $0.008 | Luhn, network detection (Visa/Mastercard/Shetab/…), issuing-bank BIN lookup |
-| `verify_email_mx_spf_dmarc` | premium | $0.008 | Real DNS MX + SPF/DMARC + disposable-provider detection |
-| `verify_vat_number` | premium | $0.005 | Official format + check-digit per country |
-| `search_institutions` | premium | $0.005 | Bank search across the internal registry — offline, zero PII sent |
-| `generate_iban_from_bban` | premium | $0.005 | IBAN generation with mod-97 check digit — deterministic, zero external calls |
-| `lookup_bank_metadata` | premium | $0.003 | Official bank name + BIC + source classification |
-| `screen_sanctions_modular` | premium | $0.004 | Modular sanctions screening (exact match; honest `available:false` when the list isn't configured) |
-| `validate_pain001` | premium | $0.05 | Whole-file ISO 20022 pain.001 pre-validation in one call (every transaction IBAN checksum + count/CtrlSum checks) |
-| `validate_pacs008` | premium | $0.05 | Whole-file ISO 20022 pacs.008 pre-validation (UETR/amount/currency/side IBANs/BICFI/date + count & settlement-sum checks) |
-| `iso20022_error_catalog` | premium | $0.002 | Multilingual ISO 20022 error-code catalog (12 languages) for localizing rejection messages |
-| `validate_onboarding_pack` | **bundled** | $0.04 | Full onboarding workflow: IBAN + card + email + VAT in one call, with `requested`/`missing` honesty |
-| `prepare_payment_pack` | **bundled** | $0.03 | Full payment-prep workflow: IBAN + bank metadata + sanctions screening → `paymentReady` verdict |
+| `verify_iban_with_registry` | premium | $0.002 | IBAN checksum (mod-97) + bank enrichment from an 86-country registry |
+| `validate_card_bin_registry` | premium | $0.002 | Luhn, network detection (Visa/Mastercard/Shetab/…), issuing-bank BIN lookup |
+| `verify_email_mx_spf_dmarc` | premium | $0.003 | Real DNS MX + SPF/DMARC + disposable-provider detection |
+| `verify_vat_number` | premium | $0.003 | Official format + check-digit per country |
+| `search_institutions` | premium | $0.002 | Bank search across the internal registry — offline, zero PII sent |
+| `generate_iban_from_bban` | premium | $0.002 | IBAN generation with mod-97 check digit — deterministic, zero external calls |
+| `lookup_bank_metadata` | premium | $0.002 | Official bank name + BIC + source classification |
+| `screen_sanctions_modular` | premium | $0.002 | Modular sanctions screening (exact match; honest `available:false` when the list isn't configured) |
+| `validate_pain001` | premium | $0.002 | Whole-file ISO 20022 pain.001 pre-validation in one call (every transaction IBAN checksum + count/CtrlSum checks) |
+| `validate_pacs008` | premium | $0.002 | Whole-file ISO 20022 pacs.008 pre-validation (UETR/amount/currency/side IBANs/BICFI/date + count & settlement-sum checks) |
+| `iso20022_error_catalog` | premium | $0.001 | Multilingual ISO 20022 error-code catalog (12 languages) for localizing rejection messages |
+| `validate_onboarding_pack` | **bundled** | $0.005 | Full onboarding workflow: IBAN + card + email + VAT in one call, with `requested`/`missing` honesty |
+| `prepare_payment_pack` | **bundled** | $0.005 | Full payment-prep workflow: IBAN + bank metadata + sanctions screening → `paymentReady` verdict |
 
 ### Financial & market data (5)
 
+
 | Tool | Tier | Price / call | What it does |
 |---|---|---|---|
-| `get_crypto_price` | premium | $0.01 | Spot crypto price + 24h change (CoinGecko public API; honest null on outage) |
-| `get_forex_rate` | premium | $0.01 | ECB reference FX rate for an ISO 4217 pair (current or historical) |
-| `get_stock_quote` | premium | $0.02 | Live stock quote via Alpha Vantage (env key; free tier 25 req/day) |
-| `get_sec_filing` | premium | $0.05 | SEC EDGAR filing search with official metadata; optional AI summary (AvalAI, declared `ai_provider`) |
-| `calc_financial_metric` | premium | $0.005 | Local ratio math (P/E, EPS, EBITDA, ROE…) on your own financial JSON |
+| `get_crypto_price` | premium | $0.003 | Spot crypto price + 24h change (CoinGecko public API; honest null on outage) |
+| `get_forex_rate` | premium | $0.003 | ECB reference FX rate for an ISO 4217 pair (current or historical) |
+| `get_stock_quote` | premium | $0.004 | Live stock quote via Alpha Vantage (env key; free tier 25 req/day) |
+| `get_sec_filing` | premium | $0.004 | SEC EDGAR filing search with official metadata; optional AI summary (AvalAI, declared `ai_provider`) |
+| `calc_financial_metric` | premium | $0.002 | Local ratio math (P/E, EPS, EBITDA, ROE…) on your own financial JSON |
 
 ### Security intelligence (5)
 
-| Tool | Tier | Price / call | What it does |
-|---|---|---|---|
-| `analyze_jwt` | premium | $0.005 | Local JWT analysis: header/payload/times + signature check only with a provided key (no network) |
-| `check_domain_security` | premium | $0.01 | SPF/DMARC/DKIM/MX/CAA posture from live DNS |
-| `check_ip_reputation` | premium | $0.02 | AbuseIPDB IP verdict (score 0–100 + report counts) via env key, honest fallback |
-| `check_email_breach` | premium | $0.05 | Known breaches for an email from official HaveIBeenPwned (env key) |
-| `scan_url_risk` | premium | $0.03 | Google Safe Browsing (+ optional PhishTank) malware/phishing scan |
-
-### Compute & utilities (100% local — zero external APIs) (10)
 
 | Tool | Tier | Price / call | What it does |
 |---|---|---|---|
-| `calculate_mortgage` | premium | $0.002 | Monthly mortgage/loan payment + total interest |
-| `calculate_loan_amortization` | premium | $0.003 | Full period-by-period amortization schedule (up to 1200 months) |
-| `calculate_option_price` | premium | $0.005 | European option pricing — Black-Scholes with full Greeks (honest "European model" disclaimer) |
-| `calculate_tax_vat` | premium | $0.002 | VAT math from the multi-country official rate catalog or an explicit rate |
+| `analyze_jwt` | premium | $0.002 | Local JWT analysis: header/payload/times + signature check only with a provided key (no network) |
+| `check_domain_security` | premium | $0.003 | SPF/DMARC/DKIM/MX/CAA posture from live DNS |
+| `check_ip_reputation` | premium | $0.004 | AbuseIPDB IP verdict (score 0–100 + report counts) via env key, honest fallback |
+| `check_email_breach` | premium | $0.004 | Known breaches for an email from official HaveIBeenPwned (env key) |
+| `scan_url_risk` | premium | $0.004 | Google Safe Browsing (+ optional PhishTank) malware/phishing scan |
+
+### Compute & utilities (100% local — zero external APIs) (20)
+
+
+| Tool | Tier | Price / call | What it does |
+|---|---|---|---|
+| `calculate_mortgage` | premium | $0.001 | Monthly mortgage/loan payment + total interest |
+| `calculate_loan_amortization` | premium | $0.002 | Full period-by-period amortization schedule (up to 1200 months) |
+| `calculate_option_price` | premium | $0.002 | European option pricing — Black-Scholes with full Greeks (honest "European model" disclaimer) |
+| `calculate_tax_vat` | premium | $0.001 | VAT math from the multi-country official rate catalog or an explicit rate |
 | `convert_currency` | premium | $0.002 | Currency conversion at current or historical ECB rates |
 | `generate_uuid` | premium | $0.001 | UUID v4 / time-ordered UUID v7 / ULID generation |
 | `hash_text` | premium | $0.001 | Deterministic hashing: SHA-256/512, MD5, SHA-3, BLAKE2, HMAC-SHA256 |
@@ -120,33 +124,46 @@ Prices are per call, quoted in USD, payable in USDC/USDT via x402 across 8 EVM c
 | `convert_timezone` | premium | $0.002 | Time conversion between two IANA zones with exact DST handling |
 | `generate_regex` | premium | $0.005 | Natural-language → regex with test examples (AI via AvalAI, declared `ai_provider`) |
 
+| `calculate_compound_interest` | premium | $0.001 | Compound growth: future value of savings with optional monthly contributions (honest assumption labels) |
+| `calculate_debt_payoff` | premium | $0.002 | Multi-debt payoff simulation with avalanche or snowball strategy, month-by-month schedule |
+| `calculate_retirement_projection` | premium | $0.001 | Retirement nest-egg projection in nominal and inflation-adjusted terms |
+| `calculate_inflation_real_value` | premium | $0.001 | Real (today's-money) value of an amount after multi-year inflation at a provided rate |
+| `calculate_break_even` | premium | $0.001 | Break-even units and revenue with an optional profit target |
+| `calculate_profit_margin` | premium | $0.001 | Gross margin and markup percentages from revenue and cost inputs |
+| `calculate_dti_ratio` | premium | $0.001 | Debt-to-income ratio with common lending thresholds (informational, not a credit decision) |
+| `calculate_descriptive_stats` | premium | $0.002 | Full descriptive statistics for a numeric series (interpolated quartiles) |
+| `calculate_date_difference` | premium | $0.001 | Date difference in days, weeks and Mon–Fri business days (no local holidays) |
+| `calculate_unit_convert` | premium | $0.001 | Unit conversion across eight families with exact fixed factors (not FX or crypto) |
 ### Compliance & regulation (ISO 20022 core is listed above) (4)
+
 
 | Tool | Tier | Price / call | What it does |
 |---|---|---|---|
-| `screen_sanctions_pep` | premium | $0.05 | Fuzzy name matching + PEP screening over admin-local lists with similarity scores |
-| `validate_vat_eu` | premium | $0.05 | EU VAT validation with live official VIES verification + inquiry history |
-| `check_gdpr_compliance` | premium | $0.3 | GDPR analysis via AvalAI on a recorded 8-principle checklist (AI-labelled, not legal advice) |
-| `assess_contract_clauses` | premium | $0.5 | High-risk contract clause detection (damages, termination, IP, exclusivity) via AvalAI (AI-labelled) |
+| `screen_sanctions_pep` | premium | $0.003 | Fuzzy name matching + PEP screening over admin-local lists with similarity scores |
+| `validate_vat_eu` | premium | $0.003 | EU VAT validation with live official VIES verification + inquiry history |
+| `check_gdpr_compliance` | premium | $0.005 | GDPR analysis via AvalAI on a recorded 8-principle checklist (AI-labelled, not legal advice) |
+| `assess_contract_clauses` | premium | $0.005 | High-risk contract clause detection (damages, termination, IP, exclusivity) via AvalAI (AI-labelled) |
 
 ### Structured data extraction (public pages only) (4)
 
+
 | Tool | Tier | Price / call | What it does |
 |---|---|---|---|
-| `extract_product_data` | premium | $0.1 | Product name/price/brand from static HTML (JSON-LD/OpenGraph) — honest null on JS-heavy SPA pages |
-| `extract_structured_data` | premium | $0.05 | All schema.org data (JSON-LD + microdata) from a URL |
-| `extract_contact_info` | premium | $0.08 | Public page contact info: emails/phones/addresses (privacy-respecting, no private-source scraping) |
-| `extract_pricing_table` | premium | $0.15 | Plans/pricing table extraction from a public pricing page |
+| `extract_product_data` | premium | $0.005 | Product name/price/brand from static HTML (JSON-LD/OpenGraph) — honest null on JS-heavy SPA pages |
+| `extract_structured_data` | premium | $0.005 | All schema.org data (JSON-LD + microdata) from a URL |
+| `extract_contact_info` | premium | $0.005 | Public page contact info: emails/phones/addresses (privacy-respecting, no private-source scraping) |
+| `extract_pricing_table` | premium | $0.005 | Plans/pricing table extraction from a public pricing page |
 
 ### Action tools (5)
 
+
 | Tool | Tier | Price / call | What it does |
 |---|---|---|---|
-| `send_email` | premium | $0.02 | Transactional email with an honest delivery receipt — not bulk marketing |
-| `create_invoice` | premium | $0.05 | Minimal PDF invoice + persistent record + optional email (machine receipt, not a statutory tax invoice) |
-| `post_webhook` | premium | $0.02 | HMAC-SHA256-signed POST to your URL with retry + attempt log and SSRF guard |
-| `schedule_reminder` | premium | $0.01 | Persistent one-shot, cron-backed reminder delivered by email or webhook |
-| `trigger_workflow` | premium | $0.05 | Chain up to 10 existing tools in one call with `$N.path` result interpolation |
+| `send_email` | premium | $0.003 | Transactional email with an honest delivery receipt — not bulk marketing |
+| `create_invoice` | premium | $0.004 | Minimal PDF invoice + persistent record + optional email (machine receipt, not a statutory tax invoice) |
+| `post_webhook` | premium | $0.003 | HMAC-SHA256-signed POST to your URL with retry + attempt log and SSRF guard |
+| `schedule_reminder` | premium | $0.004 | Persistent one-shot, cron-backed reminder delivered by email or webhook |
+| `trigger_workflow` | premium | $0.004 | Chain up to 10 existing tools in one call with `$N.path` result interpolation |
 
 ### Free prompts (no payment)
 
@@ -250,7 +267,7 @@ Claude Desktop / any stdio client:
 ```
 
 - `VERIFYFLOW_API_KEY` is optional — without it the five free validators run in anonymous capacity and the ISO 20022 validators answer the API's honest `401 api-key-required`.
-- The hosted x402 surface (remote streamable-HTTP, 13 tools incl. bundled packs) stays the agent-native path with per-call micropayments; this stdio mirror is the local/self-host path. Both carry the same provenance law.
+- The hosted x402 surface (remote streamable-HTTP, 56 tools incl. bundled packs) stays the agent-native path with per-call micropayments; this stdio mirror is the local/self-host path. Both carry the same provenance law.
 
 ## Six tool categories (per-call x402 pricing)
 

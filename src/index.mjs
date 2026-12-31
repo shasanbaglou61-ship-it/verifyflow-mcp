@@ -39,7 +39,7 @@ async function postXml(path, xml) {
   }
 }
 
-const server = new McpServer({ name: "verifyflow", version: "1.2.0" });
+const server = new McpServer({ name: "verifyflow", version: "1.8.0" });
 
 server.registerTool("validate_iban", {
   title: "Validate IBAN",
