@@ -1,6 +1,6 @@
 # VerifyFlow MCP Server — Payment Verification for AI Agents
 
-**Accept USDC/USDT payments on 8 EVM chains via the x402 protocol — and give your agent financial-identifier superpowers (IBAN · card · email · VAT · sanctions) with honest, machine-readable trust envelopes.**
+**Accept USDC/USDT payments on 9 networks (8 EVM chains + Solana mainnet) via the x402 protocol — and give your agent financial-identifier superpowers (IBAN · card · email · VAT · sanctions) with honest, machine-readable trust envelopes.**
 
 [![Registry version](https://img.shields.io/github/v/tag/shasanbaglou61-ship-it/verifyflow-mcp?label=registry%20version)](https://registry.modelcontextprotocol.io/v0/servers?search=shasanbaglou)
 [![Publish CI](https://img.shields.io/github/actions/workflow/status/shasanbaglou61-ship-it/verifyflow-mcp/publish-mcp.yml?label=publish%20CI)](https://github.com/shasanbaglou61-ship-it/verifyflow-mcp/actions/workflows/publish-mcp.yml)
@@ -10,7 +10,7 @@
 [![License: MIT](https://img.shields.io/github/license/shasanbaglou61-ship-it/verifyflow-mcp)](LICENSE)
 
 > **Live endpoint:** `POST https://verifyflow.iransazeherp.ir/api/mcp` — MCP `2025-06-18` over streamable HTTP.
-> **Machine discovery:** `GET https://verifyflow.iransazeherp.ir/.well-known/x402` → 8 networks · 24 accepted stablecoin routes (12 pins × 2 methods) · `payTo` · per-chain cap.
+> **Machine discovery:** `GET https://verifyflow.iransazeherp.ir/.well-known/x402` → 9 networks · 25 accepted routes (24 EVM stablecoin: 12 pins × 2 methods + native Solana SPL) · `payTo` · per-chain cap.
 > **SEP-2127 discovery:** MCP Server Card at `https://verifyflow.iransazeherp.ir/api/mcp/server-card` (`application/mcp-server-card+json`) · domain AI Catalog at `https://verifyflow.iransazeherp.ir/.well-known/ai-catalog.json` — static mirror on GitHub Pages: `.well-known/ai-catalog.json` + `server-card.json` (this repo, `/docs`).
 
 ---
