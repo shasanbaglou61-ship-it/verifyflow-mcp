@@ -1,0 +1,10 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:shasanbaglou61-ship-it.github.io:mcp:verifyflow",
+      "type": "application/mcp-server-card+json",
+      "url": "https://shasanbaglou61-ship-it.github.io/verifyflow-mcp/server-card.json"
+    }
+  ]
+}
