@@ -40,7 +40,7 @@ curl -s -X POST https://verifyflow.iransazeherp.ir/api/mcp -H 'content-type: app
 
 Prices are per call, quoted in USD, payable in USDC/USDT via x402 across 8 EVM chains plus Solana (25 accepted routes). Every response carries the honest provenance envelope (`data_source`, `source_note`, assumptions, disclaimer). Tool descriptions are bilingual: English canonical in `description`, Persian in `_meta.descriptionFa` (and `descriptionFa` on the REST surface).
 
-### Financial identifiers & payments (9)
+### Financial identifiers & payments (9) — category: `financial`
 
 | Tool | Tier | Price | What it does |
 |---|---|---|---|
@@ -54,7 +54,7 @@ Prices are per call, quoted in USD, payable in USDC/USDT via x402 across 8 EVM c
 | `get_sec_filing` | premium | $0.004 | Search SEC EDGAR filings with official metadata; optional AI summary via AvalAI |
 | `validate_phone_e164` | premium | $0.002 | Parses and normalizes phone numbers to E.164 across 48 national numbering plans with honest verdicts — offline, no HLR |
 
-### Security hunting (8)
+### Security hunting (8) — category: `security`
 
 | Tool | Tier | Price | What it does |
 |---|---|---|---|
@@ -67,7 +67,7 @@ Prices are per call, quoted in USD, payable in USDC/USDT via x402 across 8 EVM c
 | `hmac_sign_verify` | premium | $0.002 | HMAC-SHA256/SHA384/SHA512 sign and verify for webhook payloads, constant-time, hex/base64 output |
 | `check_password_strength` | premium | $0.001 | Offline password strength estimation: charset entropy and pattern penalties, 0-4 score with feedback |
 
-### Deterministic computation & devtools (24)
+### Deterministic computation & devtools (24) — category: `computation`
 
 | Tool | Tier | Price | What it does |
 |---|---|---|---|
@@ -96,7 +96,7 @@ Prices are per call, quoted in USD, payable in USDC/USDT via x402 across 8 EVM c
 | `semver_check` | premium | $0.001 | Semantic Versioning: parse, compare, pick the max, and test npm-style ranges (caret/tilde/x/hyphen/||) with prerelease rules |
 | `parse_csv` | premium | $0.002 | RFC 4180 CSV parsing to JSON: quoted fields, custom delimiter, header row, type inference, injection-aware |
 
-### Compliance & legal (12)
+### Compliance & legal (12) — category: `compliance`
 
 | Tool | Tier | Price | What it does |
 |---|---|---|---|
@@ -113,7 +113,7 @@ Prices are per call, quoted in USD, payable in USDC/USDT via x402 across 8 EVM c
 | `check_gdpr_compliance` | premium | $0.005 | GDPR analysis with AvalAI against a recorded eight-principle checklist |
 | `assess_contract_clauses` | premium | $0.005 | Detects high-risk contract clauses (indemnity, termination, IP ownership, exclusivity) with AvalAI |
 
-### Web extraction (4)
+### Web extraction (4) — category: `scraping`
 
 | Tool | Tier | Price | What it does |
 |---|---|---|---|
@@ -122,7 +122,7 @@ Prices are per call, quoted in USD, payable in USDC/USDT via x402 across 8 EVM c
 | `extract_contact_info` | premium | $0.005 | Extracts a page's public contact info: email/phone/address |
 | `extract_pricing_table` | premium | $0.005 | Extracts pricing/plan tables from a public pricing page |
 
-### Agent actions (5)
+### Agent actions (5) — category: `action`
 
 | Tool | Tier | Price | What it does |
 |---|---|---|---|
@@ -141,7 +141,7 @@ Prices are per call, quoted in USD, payable in USDC/USDT via x402 across 8 EVM c
 
 ## Pricing & free quota
 
-- Ladder: `$0.001`–`$0.005` per call (per-tool prices in `tools/list` `_meta` and the tables above); per-call cap $1,000; price version **2027-01-04**.
+- **All 62 paid tools carry per-call prices** on the `$0.001`–`$0.005` ladder (per-tool prices in `tools/list` `_meta` and the tables above); per-call cap $1,000; price version **2027-01-04**.
 - Free tier: the first 50 tool calls each month are free (honest `dataGate` envelope: `remaining:N`).
 - REST surface (human API keys, prepaid USDT credit): `https://verifyflow.iransazeherp.ir` — same engines, Iron Law: one service, two surfaces.
 
@@ -152,6 +152,12 @@ Every result carries `data_source`: `official` | `unofficial` | `computed` | `ai
 ## دوزبانه (Persian summary)
 
 **وری‌فلو MCP — 62 ابزار عامل با پرداخت خرد x402.** کشف رایگان با `initialize`/`tools/list`؛ هر فراخوانی `tools/call` یا از سهمیهٔ رایگان ماهانه (۵۰ فراخوان) پرداخت می‌شود یا با چالش ۴۰۲ به امضای محلی عامل و شبکه‌های ۹گانه (۸ EVM + سولانای بومی). هر پاسخ پاکت صداقت دارد: `data_source` + `source_note` و null صادقانه — بدون حدس. توصیف هر ابزار دو‌زبانه است: انگلیسی در `description` و فارسی در `descriptionFa`/`_meta.descriptionFa`. قیمت هر ابزار در `_meta.priceUsd` و نسخهٔ قیمت **2027-01-04**. پروداکشن فقط با فرمان دستی کارفرما مستقر می‌شود.
+
+## Links
+
+- Interactive catalog: `https://verifyflow.iransazeherp.ir/tools/mcp-catalog`
+- OpenAPI (REST surface): `https://verifyflow.iransazeherp.ir/api/openapi.json`
+- Status: `https://verifyflow.iransazeherp.ir/status` — AgentAPI mirror: `https://verifyflow.iransazeherp.ir/agentapi/pricing.json`
 
 ## License & disclaimer
 
