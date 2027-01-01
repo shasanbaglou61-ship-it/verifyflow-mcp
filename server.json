@@ -2,12 +2,12 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.shasanbaglou61-ship-it/verifyflow",
   "title": "VerifyFlow",
-  "description": "Financial & security verification for AI agents — 62 tools, x402 on 9 networks (8 EVM + Solana).",
+  "description": "Financial & security verification for AI agents — 65 tools, x402 on 9 networks (8 EVM + Solana).",
   "repository": {
     "url": "https://github.com/shasanbaglou61-ship-it/verifyflow-mcp",
     "source": "github"
   },
-  "version": "1.9.0",
+  "version": "1.10.0",
   "remotes": [
     {
       "type": "streamable-http",
@@ -2163,6 +2163,108 @@
       "description": "Parses and normalizes phone numbers to E.164 across 48 national numbering plans with honest verdicts — offline, no HLR. Use when: normalizing agent-collected phone inputs before send/verify. Not for: proving the line is live — use an SMS/OTP flow for that.",
       "x402": {
         "priceUsd": 0.002,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "check_public_holiday",
+      "tier": "premium",
+      "priceUsd": 0.001,
+      "description": "Public-holiday lookup for an ISO country from the internal reference-data store (31 countries, two rolling years). Use when: deadline/SLA planning and scheduling across countries. Not for: countries without upstream coverage — no-coverage is answered honestly.",
+      "x402": {
+        "priceUsd": 0.001,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "get_country_info",
+      "tier": "premium",
+      "priceUsd": 0.002,
+      "description": "ISO-anchored country metadata (names, codes, currencies, calling codes, region, TLDs) from the internal reference-data store. Use when: enriching addresses, checkout forms, or contact data with country facts. Not for: live regulatory status or sanctions judgments — factual reference only.",
+      "x402": {
+        "priceUsd": 0.002,
+        "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
+        "networks": [
+          "base",
+          "celo",
+          "bnb",
+          "polygon",
+          "arbitrum",
+          "optimism",
+          "avalanche",
+          "worldchain",
+          "solana"
+        ],
+        "assets": [
+          "USDC",
+          "USDT"
+        ],
+        "accepts": 25,
+        "solana": {
+          "conditional": true,
+          "env": "MCP_X402_SOLANA_PAYTO",
+          "nativeMethod": "spl-transfer",
+          "asset": "USDC",
+          "cluster": "mainnet-beta",
+          "note": "Solana is NOT EVM (law 9) — eip3009/permit2 never settle there; the native spl-transfer accept (25th) appears in /.well-known/x402 wherever MCP_X402_SOLANA_PAYTO is set — canonical receiving address committed 2026-12-23 (Journey 127, .env.example)"
+        }
+      }
+    },
+    {
+      "name": "lookup_tld_registry",
+      "tier": "premium",
+      "priceUsd": 0.001,
+      "description": "IANA DNS root-zone TLD registry lookup for membership, retirement state, and country-code classification from the internal reference-data store. Use when: triaging domains or validating TLDs in agent pipelines. Not for: registration availability, pricing, or DNS liveness of a name.",
+      "x402": {
+        "priceUsd": 0.001,
         "scheme": "per-call micropayment (x402 v1, self-hosted facilitator)",
         "networks": [
           "base",

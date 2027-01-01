@@ -1,6 +1,6 @@
 # VerifyFlow MCP — Financial & Security Verification for AI Agents
 
-> **62 agent tools** — IBAN with official bank registries, cards/BIN, email deliverability, VAT/tax IDs, sanctions screening, ISO 20022 pre-validation, market data, security hunting, deterministic calculators & devtools, web extraction, agent actions — priced **$0.001–$0.005 per call**, payable in USDC/USDT via [x402](https://www.x402.org) on **9 networks (8 EVM + Solana)**. Private keys never leave the agent. Pricing version: **2027-01-04**.
+> **65 agent tools** — IBAN with official bank registries, cards/BIN, email deliverability, VAT/tax IDs, sanctions screening, ISO 20022 pre-validation, market data, security hunting, deterministic calculators & devtools, web extraction, agent actions — priced **$0.001–$0.005 per call**, payable in USDC/USDT via [x402](https://www.x402.org) on **9 networks (8 EVM + Solana)**. Private keys never leave the agent. Pricing version: **2027-01-04.2**.
 
 **Machine discovery**
 
@@ -25,7 +25,7 @@ curl -s -X POST https://verifyflow.iransazeherp.ir/api/mcp \
 ```
 
 ```bash
-# 2) free catalog — 62 tools with per-call prices in _meta
+# 2) free catalog — 65 tools with per-call prices in _meta
 curl -s -X POST https://verifyflow.iransazeherp.ir/api/mcp -H 'content-type: application/json' \
   -H 'mcp-session-id: <SESSION_ID>' \
   -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
@@ -36,7 +36,7 @@ curl -s -X POST https://verifyflow.iransazeherp.ir/api/mcp -H 'content-type: app
 # 4) after quota: tools/call answers HTTP 402 with a 25-accept x402 challenge — sign locally, retry with X-PAYMENT
 ```
 
-## Tools (62 — served live by `tools/list`)
+## Tools (65 — served live by `tools/list`)
 
 Prices are per call, quoted in USD, payable in USDC/USDT via x402 across 8 EVM chains plus Solana (25 accepted routes). Every response carries the honest provenance envelope (`data_source`, `source_note`, assumptions, disclaimer). Tool descriptions are bilingual: English canonical in `description`, Persian in `_meta.descriptionFa` (and `descriptionFa` on the REST surface).
 
@@ -67,7 +67,7 @@ Prices are per call, quoted in USD, payable in USDC/USDT via x402 across 8 EVM c
 | `hmac_sign_verify` | premium | $0.002 | HMAC-SHA256/SHA384/SHA512 sign and verify for webhook payloads, constant-time, hex/base64 output |
 | `check_password_strength` | premium | $0.001 | Offline password strength estimation: charset entropy and pattern penalties, 0-4 score with feedback |
 
-### Deterministic computation & devtools (24) — category: `computation`
+### Deterministic computation & devtools (27) — category: `computation`
 
 | Tool | Tier | Price | What it does |
 |---|---|---|---|
@@ -95,6 +95,9 @@ Prices are per call, quoted in USD, payable in USDC/USDT via x402 across 8 EVM c
 | `validate_json_schema` | premium | $0.002 | Validates a JSON document against a JSON Schema (draft-07 subset) with structured error paths |
 | `semver_check` | premium | $0.001 | Semantic Versioning: parse, compare, pick the max, and test npm-style ranges (caret/tilde/x/hyphen/||) with prerelease rules |
 | `parse_csv` | premium | $0.002 | RFC 4180 CSV parsing to JSON: quoted fields, custom delimiter, header row, type inference, injection-aware |
+| `check_public_holiday` | premium | $0.001 | Public-holiday lookup for an ISO country from the internal reference-data store (31 countries, two rolling years) |
+| `get_country_info` | premium | $0.002 | ISO-anchored country metadata (names, codes, currencies, calling codes, region, TLDs) from the internal reference-data store |
+| `lookup_tld_registry` | premium | $0.001 | IANA DNS root-zone TLD registry lookup for membership, retirement state, and country-code classification from the internal reference-data store |
 
 ### Compliance & legal (12) — category: `compliance`
 
@@ -141,7 +144,7 @@ Prices are per call, quoted in USD, payable in USDC/USDT via x402 across 8 EVM c
 
 ## Pricing & free quota
 
-- **All 62 paid tools carry per-call prices** on the `$0.001`–`$0.005` ladder (per-tool prices in `tools/list` `_meta` and the tables above); per-call cap $1,000; price version **2027-01-04**.
+- **All 65 paid tools carry per-call prices** on the `$0.001`–`$0.005` ladder (per-tool prices in `tools/list` `_meta` and the tables above); per-call cap $1,000; price version **2027-01-04.2**.
 - Free tier: the first 50 tool calls each month are free (honest `dataGate` envelope: `remaining:N`).
 - REST surface (human API keys, prepaid USDT credit): `https://verifyflow.iransazeherp.ir` — same engines, Iron Law: one service, two surfaces.
 
@@ -151,7 +154,7 @@ Every result carries `data_source`: `official` | `unofficial` | `computed` | `ai
 
 ## دوزبانه (Persian summary)
 
-**وری‌فلو MCP — 62 ابزار عامل با پرداخت خرد x402.** کشف رایگان با `initialize`/`tools/list`؛ هر فراخوانی `tools/call` یا از سهمیهٔ رایگان ماهانه (۵۰ فراخوان) پرداخت می‌شود یا با چالش ۴۰۲ به امضای محلی عامل و شبکه‌های ۹گانه (۸ EVM + سولانای بومی). هر پاسخ پاکت صداقت دارد: `data_source` + `source_note` و null صادقانه — بدون حدس. توصیف هر ابزار دو‌زبانه است: انگلیسی در `description` و فارسی در `descriptionFa`/`_meta.descriptionFa`. قیمت هر ابزار در `_meta.priceUsd` و نسخهٔ قیمت **2027-01-04**. پروداکشن فقط با فرمان دستی کارفرما مستقر می‌شود.
+**وری‌فلو MCP — 65 ابزار عامل با پرداخت خرد x402.** کشف رایگان با `initialize`/`tools/list`؛ هر فراخوانی `tools/call` یا از سهمیهٔ رایگان ماهانه (۵۰ فراخوان) پرداخت می‌شود یا با چالش ۴۰۲ به امضای محلی عامل و شبکه‌های ۹گانه (۸ EVM + سولانای بومی). هر پاسخ پاکت صداقت دارد: `data_source` + `source_note` و null صادقانه — بدون حدس. توصیف هر ابزار دو‌زبانه است: انگلیسی در `description` و فارسی در `descriptionFa`/`_meta.descriptionFa`. قیمت هر ابزار در `_meta.priceUsd` و نسخهٔ قیمت **2027-01-04.2**. پروداکشن فقط با فرمان دستی کارفرما مستقر می‌شود.
 
 ## Links
 
