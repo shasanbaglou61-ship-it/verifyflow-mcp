@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
   "name": "io.github.shasanbaglou61-ship-it/verifyflow",
   "title": "VerifyFlow",
-  "description": "Financial & security verification for AI agents — 56 tools, x402 micropayments on 9 networks.",
-  "version": "1.8.1",
+  "description": "Financial & security verification for AI agents — 62 tools, x402 on 9 networks (8 EVM + Solana).",
+  "version": "1.9.0",
   "repository": {
     "source": "github",
     "url": "https://github.com/shasanbaglou61-ship-it/verifyflow-mcp"
